@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f0e">
+<meta name="robots" content="noindex,nofollow">
+<title>ShoaibScale — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f0e;--bg2:#121917;--bg3:#141c19;--tx:#eef3f0;--mu:#9aa9a2;--ln:#22302a;--pr:#22d65f;--pr2:#1fbf55;--nv:#0f1714;--ok:#22d65f;--bad:#f87171;--warn:#f5b85a;--r:14px;
+ --gold:#22d65f;--gold2:#1fbf55;--card:#121917}
+html{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14.5px/1.55 Inter,system-ui,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;font-weight:700}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid rgba(34,214,95,.35);border-radius:10px;padding:9px 12px;max-width:100%}
+input[type=checkbox],input[type=radio]{accent-color:var(--pr)}
+input:focus,select:focus,textarea:focus{border-color:var(--pr);outline:0;box-shadow:0 0 0 3px rgba(34,214,95,.12)}
+button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+[hidden]{display:none!important}
+.mu{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;font-weight:600;border:1px solid var(--ln);background:var(--card);transition:.18s;white-space:nowrap}
+.btn:hover{border-color:var(--pr);color:var(--pr)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.b1{background:var(--pr);color:#fff;border-color:var(--pr)}.b1:hover{background:var(--pr2);color:#fff;border-color:var(--pr2)}
+.b2{background:rgba(34,214,95,0.12);border-color:rgba(34,214,95,.35);color:var(--pr)}
+.bd{color:var(--bad);border-color:#22302a;background:var(--card)}.bd:hover{border-color:var(--bad);color:var(--bad)}
+.sm{padding:5px 12px;font-size:13px;border-radius:9px}
+/* lock screen */
+#lock{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,rgba(34,214,95,0.12),rgba(34,214,95,0.12))}
+.lg{width:min(390px,100%);background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:34px 30px;box-shadow:0 24px 60px rgba(34,214,95,.12)}
+.lg h1{font-size:28px;margin-bottom:6px}.lg h1 em{font-style:normal;color:var(--pr)}.lg p{color:var(--mu);margin-bottom:22px}
+.lg input{width:100%;margin-bottom:12px}.lg .btn{width:100%;justify-content:center;padding:11px}
+.err{color:var(--bad);min-height:20px;font-size:13px;margin-bottom:8px}
+/* shell */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1px solid var(--ln);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.brand{font:800 20px Inter;padding:0 10px 2px;letter-spacing:-.02em}.brand em{font-style:normal;color:var(--pr)}.brand small{display:block;font:600 10.5px Inter;color:var(--mu);letter-spacing:.14em;margin-top:3px;text-transform:uppercase}
+.ng{font:700 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:#9aa9a2;padding:16px 12px 6px}
+.nv{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;color:#22d65f;font-weight:500;text-align:left;width:100%;transition:.15s}
+.nv:hover{background:var(--bg3);color:var(--tx)}
+.nv.on{background:rgba(34,214,95,0.12);color:var(--pr);font-weight:700}
+.cnt{background:var(--pr);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}
+.out{margin-top:auto}
+main{padding:30px 34px 70px;min-width:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.hd h2{font-size:28px;font-weight:800}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:22px}
+.sc{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.sc b{display:block;font:800 30px Inter;letter-spacing:-.02em}.sc span{color:var(--mu);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:20px;margin-bottom:20px}
+.panel h3{font-size:18px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}.eq{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg3);margin-bottom:12px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu)}
+.lgd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:var(--r);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;font-weight:600;color:var(--mu);font-size:12.5px;padding:11px 14px;border-bottom:1px solid var(--ln);background:var(--bg3);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(34,214,95,.35);vertical-align:middle}
+tr:last-child td{border:0}
+tbody tr.clk{cursor:pointer}tbody tr.clk:hover{background:rgba(34,214,95,0.12)}
+.empty{padding:34px;text-align:center;color:var(--mu)}
+.bdg{font-size:12px;padding:3px 11px;border-radius:99px;border:1px solid currentColor;background:var(--card);white-space:nowrap;font-weight:600}
+.st-new{color:#22d65f}.st-processing{color:#f5b85a}.st-awaiting-payment{color:#f5b85a}.st-delivered{color:#4ade80}.st-completed{color:#c4b5fd}.st-revision-requested{color:#c4b5fd}
+.st-pending-verification{color:#f5b85a}.st-verified{color:var(--ok)}.st-rejected{color:var(--bad)}
+.st-online{color:var(--ok)}.st-offline{color:#9aa9a2}
+.dv-Desktop{color:#22d65f}.dv-Mobile{color:#f5b85a}.dv-Tablet{color:#c4b5fd}
+.mod{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;display:none;place-items:center;padding:18px}
+.mod.on{display:grid}
+.mb{background:var(--card);border:1px solid var(--ln);border-radius:18px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:26px;box-shadow:0 30px 80px rgba(15,23,42,.25)}
+.mb h3{font-size:22px;margin-bottom:4px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:16px 0}.kv dt{color:var(--mu)}.kv dd{word-break:break-word}
+.brief{background:var(--bg3);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin-bottom:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msgs{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;height:min(480px,60vh);overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.m{max-width:75%;padding:10px 14px;border-radius:14px;background:rgba(34,214,95,0.12);align-self:flex-start}
+.m.sup{align-self:flex-end;background:rgba(34,214,95,0.12)}
+.m small{display:block;color:var(--mu);font-size:11px;margin-top:3px}
+.send{display:flex;gap:8px}.send input{flex:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--nv);color:#fff;font-weight:600;padding:11px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cl{display:grid;grid-template-columns:260px 1fr;gap:16px}.cvs{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto}
+.cv{display:grid;grid-template-columns:1fr auto;text-align:left;gap:2px 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--card)}.cv.on{border-color:var(--pr);background:rgba(34,214,95,0.12)}.cv small{grid-column:1/-1;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.grp{border:1px solid var(--ln);border-radius:12px;margin-bottom:10px;background:var(--card)}.grp summary{padding:12px 14px;cursor:pointer;font-weight:600}
+.grp .gb{padding:4px 14px 14px;display:grid;gap:10px}
+.tl{display:grid;gap:4px;font-size:12.5px;color:var(--mu)}.tl input,.tl textarea{width:100%;font-size:14px}
+.tl .rs{font-size:11px;color:var(--pr);margin-left:8px;font-weight:600}
+.hint{font-size:12.5px;color:#f5b85a;background:rgba(245,158,11,0.12);border:1px dashed rgba(245,158,11,.35);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.hint svg{flex:none;margin-top:2px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.hint.ok{color:#4ade80;background:rgba(34,214,95,0.12);border-color:#2c3b34}
+.hint.info{color:#22d65f;background:rgba(34,214,95,0.12);border-color:rgba(34,214,95,.35)}
+.fmini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fmini span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(34,214,95,0.12);border:1px solid rgba(34,214,95,.35);color:var(--pr)}
+.tlx{display:grid;gap:0;margin:6px 0 16px;border-left:2px solid var(--ln);padding-left:14px}
+.tlx div{position:relative;padding:5px 0;font-size:13px;color:var(--mu)}
+.tlx div:before{content:"";position:absolute;left:-20px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--ln)}
+.tlx div.d{color:var(--tx)}.tlx div.d:before{background:var(--pr);border-color:var(--pr)}
+.lockpill{display:inline-flex;gap:6px;align-items:center;font-size:12px;padding:3px 10px;border-radius:99px}
+.lockpill.on{background:rgba(34,214,95,0.12);color:var(--ok)}.lockpill.off{background:rgba(245,158,11,0.12);color:var(--warn)}
+.rcpt{height:44px;width:64px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);cursor:zoom-in;background:rgba(34,214,95,0.12);transition:.15s}
+.rcpt:hover{border-color:var(--pr);transform:scale(1.04)}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:5px;width:fit-content;max-width:100%}
+.subnav button{padding:8px 16px;border-radius:9px;color:var(--mu);font-weight:600}
+.subnav button.on{background:var(--pr);color:#fff}
+.imgbox{background:var(--bg3);border:1px dashed rgba(34,214,95,.35);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.pfi{padding:16px;margin-bottom:12px;background:var(--bg3);border:1px solid var(--ln);border-radius:12px}
+.days{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:6px}
+.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;color:var(--mu)}
+.days i{display:block;width:100%;background:rgba(34,214,95,0.12);border-radius:6px 6px 0 0;min-height:2px}.days div.t i{background:var(--pr)}
+.rl{display:grid;gap:8px}.rl .it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:13.5px}.rl .it .trk{grid-column:1/-1;height:6px;background:var(--bg3);border-radius:99px;overflow:hidden}.rl .it .trk i{display:block;height:100%;background:var(--pr)}
+@media(max-width:900px){#app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.ng{display:none}.nv{width:auto}.out{margin:0 0 0 auto}.brand small{display:none}main{padding:20px 14px 60px}.two,.eq{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.kv dd{margin-bottom:8px}.cl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* ===== Green / dark theme layer ===== */
+.nv{color:#c5d1cb}.nv:hover{color:#fff;background:rgba(34,214,95,.08)}.nv.on{color:var(--pr);background:rgba(34,214,95,.14)}
+body{background:var(--bg);color:var(--tx)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 420px at 6% -5%,rgba(34,214,95,.12),transparent 60%)}
+.b1{background:var(--pr);color:#04110a!important}.b1:hover{background:#4ee883}
+input,select,textarea{background:#0f1613;color:var(--tx);border-color:#2a3933}
+input::placeholder,textarea::placeholder{color:#6f7f78}
+::selection{background:rgba(34,214,95,.35)}
+</style></head><body>
+
+<div id="lock">
+  <form class="lg" id="lf" autocomplete="off">
+    <h1>Shoaib<em>Scale</em> Admin</h1>
+    <p>Admin panel kholne ke liye password dalein.</p>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus aria-label="Password">
+    <div class="err" id="le" role="alert"></div>
+    <button class="btn b1" type="submit">Unlock</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside>
+    <div class="brand">Shoaib<em>Scale</em><small>Admin panel</small></div>
+    <nav id="nav" style="display:flex;flex-direction:column;gap:2px">
+      <div class="ng">Overview</div>
+      <button class="nv on" data-v="dash">Dashboard</button>
+      <button class="nv" data-v="visits">Visitors <span class="cnt" id="c-vis" hidden></span></button>
+      <div class="ng">Business</div>
+      <button class="nv" data-v="orders">Orders <span class="cnt" id="c-orders" hidden></span></button>
+      <button class="nv" data-v="pays">Payments <span class="cnt" id="c-pays" hidden></span></button>
+      <button class="nv" data-v="users">Users</button>
+      <button class="nv" data-v="chat">Live chat <span class="cnt" id="c-chat" hidden></span></button>
+      <button class="nv" data-v="contacts">Contact messages</button>
+      <button class="nv" data-v="mod">Moderation</button>
+      <div class="ng">Website</div>
+      <button class="nv" data-v="site">Site editor</button>
+      <button class="nv" data-v="blog">Blog</button>
+      <div class="ng">System</div>
+      <button class="nv" data-v="log">Activity log</button>
+      <button class="nv" data-v="backup">Backup &amp; data</button>
+    </nav>
+    <button class="btn sm out" id="logout">Lock panel</button>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<div class="mod" id="mod"><div class="mb" id="mb" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="ts" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyB-sxrpIQVyo_S8Natb2rJO7AvYyBP6-Pg",authDomain:"shoaibscaleonline-f2647.firebaseapp.com",databaseURL:"https://shoaibscaleonline-f2647-default-rtdb.firebaseio.com",projectId:"shoaibscaleonline-f2647",storageBucket:"shoaibscaleonline-f2647.firebasestorage.app",messagingSenderId:"52329806631",appId:"1:52329806631:web:4c9f8286b4b4f240adc702",measurementId:"G-L0YH7GT4MZ"};
+firebase.initializeApp(firebaseConfig);
+const DB=firebase.database().ref('siq');
+const DEVICE_KEYS=['siq_sess','siq_cur'];
+const CACHE={};
+window.VIS={};
+const LS={
+ get(k,d){
+  if(DEVICE_KEYS.includes(k)){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  const s=CACHE[k];if(s===undefined||s===null)return d;
+  try{const v=JSON.parse(s);return v===null?d:v}catch(e){return d}
+ },
+ set(k,v){
+  if(DEVICE_KEYS.includes(k)){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+  try{const s=JSON.stringify(v);CACHE[k]=s;DB.child(k).set(s).catch(e=>{try{toast('Database save failed: '+e.message)}catch(_){}});return true}
+  catch(e){try{toast('Could not save data')}catch(_){}return false}
+ },
+ del(k){delete CACHE[k];DB.child(k).remove().catch(()=>{})},
+ keys(){return Object.keys(CACHE)}
+};
+const FBREADY=new Promise(res=>{
+ let done=false;
+ const fail=m=>{if(done)return;done=true;document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;inset:0;z-index:99999;background:#0b0f0e;color:#eef3f0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.6 system-ui,sans-serif"><div><h2 style="margin-bottom:10px">Database connect nahi ho paya</h2><p style="opacity:.75;max-width:460px">'+String(m).replace(/</g,'&lt;')+'</p><p style="opacity:.6;margin-top:10px;font-size:14px">Internet check karein aur Firebase Realtime Database ke Rules mein read/write allow karein, phir page reload karein.</p></div></div>');res(false)};
+ const t=setTimeout(()=>fail('Connection timeout.'),15000);
+ DB.once('value').then(snap=>{
+  if(done)return;done=true;clearTimeout(t);
+  Object.assign(CACHE,snap.val()||{});
+  const upd=s=>{const k=s.key,v=s.val();if(CACHE[k]===v)return;CACHE[k]=v;window.dispatchEvent(new CustomEvent('siq-change',{detail:{key:k}}))};
+  DB.on('child_added',upd);DB.on('child_changed',upd);
+  DB.on('child_removed',s=>{delete CACHE[s.key];window.dispatchEvent(new CustomEvent('siq-change',{detail:{key:s.key}}))});
+  /* visitor log lives in its own node: siq_visits/<pushId> (written by the website) */
+  firebase.database().ref('siq_visits').limitToLast(2000).on('value',s=>{window.VIS=s.val()||{};window.dispatchEvent(new CustomEvent('siq-change',{detail:{key:'siq_visits'}}))},()=>{});
+  res(true);
+ }).catch(e=>{clearTimeout(t);fail(e&&e.message||e)});
+});
+</script>
+
+<script type="text/plain" id="app-src">
+const PASS_HASH='c6f41b17ef4e5371155a7665dd86e334e1a25437c0a1e9fd86a5d82bffcd7076',SALT='siq-admin-v1';
+const TXR=[["brand.a", "Brand & header", "Brand name — first part", "Shoaib"], ["brand.b", "Brand & header", "Brand name — green part", "Scale"], ["brand.tag", "Brand & header", "Tagline under logo", "Independent digital studio"], ["hdr.cta", "Brand & header", "Header button", "Discuss a project"], ["nav.home", "Brand & header", "Menu — Home", "Home"], ["nav.services", "Brand & header", "Menu — Services", "Services"], ["nav.portfolio", "Brand & header", "Menu — Portfolio", "Portfolio"], ["nav.pricing", "Brand & header", "Menu — Pricing", "Pricing"], ["nav.about", "Brand & header", "Menu — About", "About"], ["nav.contact", "Brand & header", "Menu — Contact", "Contact"], ["hero.eb", "Homepage — hero", "Small label above heading", "Independent digital studio"], ["hero.h1a", "Homepage — hero", "Main heading — part 1", "Make your business easier to "], ["hero.h1b", "Homepage — hero", "Main heading — part 2 (green)", "understand and choose."], ["hero.p", "Homepage — hero", "Sub text", "Landing pages, content and translation, AI chatbots, and digital systems for businesses that want a clearer customer journey."], ["hero.cta1", "Homepage — hero", "Button 1", "Discuss your project →"], ["hero.cta2", "Homepage — hero", "Button 2", "Explore portfolio"], ["hero.note", "Homepage — hero", "Small note under buttons", "Clear scope · one point of contact · agreed revisions"], ["hero.sbar", "Homepage — hero", "Preview card — top left", "ShoaibScale / Project preview"], ["hero.pill", "Homepage — hero", "Preview card — pill", "One clear next step"], ["hero.m.eb", "Homepage — hero", "Preview — label", "Landing page concept"], ["hero.m.h3", "Homepage — hero", "Preview — heading", "A clearer way for customers to get started."], ["hero.m.p", "Homepage — hero", "Preview — text", "Explain your service, answer common questions, and guide the visitor to contact you."], ["hero.m.btn", "Homepage — hero", "Preview — button", "Request a quote →"], ["hero.c.eb", "Homepage — hero", "Chat preview — label", "Chat assistant"], ["hero.c.b1", "Homepage — hero", "Chat preview — question", "Which service do you offer?"], ["hero.c.b2", "Homepage — hero", "Chat preview — answer", "I can help you find the right option."], ["strip.1t", "Homepage — 3 highlights", "Highlight 1 — title", "Landing pages & websites"], ["strip.1d", "Homepage — 3 highlights", "Highlight 1 — text", "Clear messaging and a focused action"], ["strip.2t", "Homepage — 3 highlights", "Highlight 2 — title", "Content, translation & chatbots"], ["strip.2d", "Homepage — 3 highlights", "Highlight 2 — text", "Useful conversations in your audience’s language"], ["strip.3t", "Homepage — 3 highlights", "Highlight 3 — title", "Industrial digital systems"], ["strip.3d", "Homepage — 3 highlights", "Highlight 3 — text", "Portals, catalogues and dashboards"], ["hsv.eb", "Homepage — services", "Label", "Services"], ["hsv.h2", "Homepage — services", "Heading", "Pick the help your project needs."], ["hsv.more", "Homepage — services", "Link", "See all services →"], ["hsv.1t", "Homepage — services", "Card 1 — title", "Landing pages & websites"], ["hsv.1d", "Homepage — services", "Card 1 — text", "Design, content and development for clear product and service pages."], ["hsv.2t", "Homepage — services", "Card 2 — title", "Content & translation"], ["hsv.2d", "Homepage — services", "Card 2 — text", "Website copy, product content and audience-aware translation."], ["hsv.3t", "Homepage — services", "Card 3 — title", "AI chatbots"], ["hsv.3d", "Homepage — services", "Card 3 — text", "FAQ assistants, lead capture and clear human handoff."], ["hsv.4t", "Homepage — services", "Card 4 — title", "Custom portals & software"], ["hsv.4d", "Homepage — services", "Card 4 — text", "ERP, inventory and workflow tools shaped around business needs."], ["hsv.5t", "Homepage — services", "Card 5 — title", "Dashboards & monitoring"], ["hsv.5d", "Homepage — services", "Card 5 — text", "Operational reporting, machine monitoring and shift views."], ["hsv.6t", "Homepage — services", "Card 6 — title", "Brand systems & promo films"], ["hsv.6d", "Homepage — services", "Card 6 — text", "Visual identity and production stories for business audiences."], ["hpf.eb", "Homepage — portfolio strip", "Label", "Selected portfolio"], ["hpf.h2", "Homepage — portfolio strip", "Heading", "Work built around real business tasks."], ["hpf.more", "Homepage — portfolio strip", "Link", "Browse portfolio →"], ["how.eb", "Homepage — how it works", "Label", "How it works"], ["how.h2", "Homepage — how it works", "Heading", "Know the plan before the build starts."], ["how.1t", "Homepage — how it works", "Step 1 — title", "1 · Brief"], ["how.1d", "Homepage — how it works", "Step 1 — text", "Share your audience, goal and source material."], ["how.2t", "Homepage — how it works", "Step 2 — title", "2 · Scope"], ["how.2d", "Homepage — how it works", "Step 2 — text", "Agree deliverables, timeline and price."], ["how.3t", "Homepage — how it works", "Step 3 — title", "3 · Draft"], ["how.3d", "Homepage — how it works", "Step 3 — text", "Review a clear direction and give feedback."], ["how.4t", "Homepage — how it works", "Step 4 — title", "4 · Handover"], ["how.4d", "Homepage — how it works", "Step 4 — text", "Approve final work and receive the agreed files."], ["cta1.h", "Homepage — bottom banner", "Heading", "Have a project in mind?"], ["cta1.p", "Homepage — bottom banner", "Text", "Tell me what you want customers, staff or visitors to do next."], ["cta1.b", "Homepage — bottom banner", "Button", "Start a conversation →"], ["sv.eb", "Services page", "Label", "Services · ShoaibScale"], ["sv.h1", "Services page", "Main heading", "One studio for content, customer journeys and digital tools."], ["sv.p", "Services page", "Intro text", "Choose a single service or combine related work. Final scope, delivery dates and pricing are agreed after a short project brief."], ["sv.b.eb", "Services page", "Help band — label", "Not sure what to choose?"], ["sv.b.h2", "Services page", "Help band — heading", "Start with the business outcome."], ["sv.b.1t", "Services page", "Help 1 — title", "Need more enquiries?"], ["sv.b.1d", "Services page", "Help 1 — text", "Start with a landing page, copy and a single CTA."], ["sv.b.2t", "Services page", "Help 2 — title", "Need fewer repeated questions?"], ["sv.b.2d", "Services page", "Help 2 — text", "Start with a verified FAQ chatbot and human handoff."], ["sv.b.3t", "Services page", "Help 3 — title", "Need clearer operations?"], ["sv.b.3d", "Services page", "Help 3 — text", "Map the workflow before scoping a portal or dashboard."], ["sv.b.4t", "Services page", "Help 4 — title", "Need to reach another market?"], ["sv.b.4d", "Services page", "Help 4 — text", "Plan translation, terminology and localized product content."], ["sv.cta.h", "Services page", "Banner — heading", "Describe the result you need."], ["sv.cta.p", "Services page", "Banner — text", "I’ll help scope the right service before work starts."], ["sv.cta.b", "Services page", "Banner — button", "Request a project discussion →"], ["pf.eb", "Portfolio page", "Label", "Portfolio · Selected work"], ["pf.h1", "Portfolio page", "Main heading", "Useful digital work, shaped around the brief."], ["pf.p", "Portfolio page", "Intro text", "Examples currently shown on ShoaibScale. Each project is built around a clear business task and an agreed scope."], ["pf.demo.eb", "Portfolio page", "Demos — label", "Interface demos"], ["pf.demo.h2", "Portfolio page", "Demos — heading", "Additional prototypes shared for review."], ["pf.cta.h", "Portfolio page", "Banner — heading", "Want a similar result for your project?"], ["pf.cta.p", "Portfolio page", "Banner — text", "Share the goal and context; we’ll agree the scope first."], ["pf.cta.b", "Portfolio page", "Banner — button", "Start a conversation →"], ["pr.eb", "Pricing page", "Label", "Project planning · Clear scope"], ["pr.h1", "Pricing page", "Main heading", "Know what’s included before you commit."], ["pr.p", "Pricing page", "Intro text", "No placeholder totals or surprise checkout. Share the brief, then get a written scope, delivery estimate and quote for your project."], ["pr.1.eb", "Pricing page — plan 1", "Label", "01 · Focused task"], ["pr.1.h3", "Pricing page — plan 1", "Name", "Quick Start"], ["pr.1.h4", "Pricing page — plan 1", "Price line", "Quote after brief"], ["pr.1.p", "Pricing page — plan 1", "Description", "For one clear, well-defined deliverable."], ["pr.1.l1", "Pricing page — plan 1", "Bullet 1", "Landing page or a content/translation task"], ["pr.1.l2", "Pricing page — plan 1", "Bullet 2", "Agreed delivery date"], ["pr.1.l3", "Pricing page — plan 1", "Bullet 3", "Defined revision rounds"], ["pr.1.l4", "Pricing page — plan 1", "Bullet 4", "Final files in the agreed format"], ["pr.1.btn", "Pricing page — plan 1", "Button", "Request a quote"], ["pr.2.eb", "Pricing page — plan 2", "Label", "02 · Combined service"], ["pr.2.h3", "Pricing page — plan 2", "Name", "Growth Page"], ["pr.2.h4", "Pricing page — plan 2", "Price line", "Quote after brief"], ["pr.2.p", "Pricing page — plan 2", "Description", "For a page that needs strategy, content and a clear conversion path."], ["pr.2.l1", "Pricing page — plan 2", "Bullet 1", "Landing-page structure and copy"], ["pr.2.l2", "Pricing page — plan 2", "Bullet 2", "Responsive design / build"], ["pr.2.l3", "Pricing page — plan 2", "Bullet 3", "Contact or booking CTA"], ["pr.2.l4", "Pricing page — plan 2", "Bullet 4", "Optional FAQ chatbot scope"], ["pr.2.btn", "Pricing page — plan 2", "Button", "Discuss this package"], ["pr.3.eb", "Pricing page — plan 3", "Label", "03 · Custom build"], ["pr.3.h3", "Pricing page — plan 3", "Name", "Business System"], ["pr.3.h4", "Pricing page — plan 3", "Price line", "Scoped individually"], ["pr.3.p", "Pricing page — plan 3", "Description", "For custom portals, dashboards, catalogs or multi-step work."], ["pr.3.l1", "Pricing page — plan 3", "Bullet 1", "Workflow and requirements discussion"], ["pr.3.l2", "Pricing page — plan 3", "Bullet 2", "Milestones and acceptance criteria"], ["pr.3.l3", "Pricing page — plan 3", "Bullet 3", "Agreed handover plan"], ["pr.3.l4", "Pricing page — plan 3", "Bullet 4", "Support quoted separately"], ["pr.3.btn", "Pricing page — plan 3", "Button", "Plan a custom project"], ["pr.b.eb", "Pricing page — before work begins", "Label", "Before work begins"], ["pr.b.h2", "Pricing page — before work begins", "Heading", "Your proposal should answer these questions."], ["pr.b.1t", "Pricing page — before work begins", "Item 1 — title", "What will be delivered?"], ["pr.b.1d", "Pricing page — before work begins", "Item 1 — text", "List pages, features, languages and file formats."], ["pr.b.2t", "Pricing page — before work begins", "Item 2 — title", "When will it arrive?"], ["pr.b.2d", "Pricing page — before work begins", "Item 2 — text", "Set a realistic schedule and review dates."], ["pr.b.3t", "Pricing page — before work begins", "Item 3 — title", "What feedback is included?"], ["pr.b.3d", "Pricing page — before work begins", "Item 3 — text", "Agree revision rounds and what counts as new scope."], ["pr.b.4t", "Pricing page — before work begins", "Item 4 — title", "How will payment work?"], ["pr.b.4d", "Pricing page — before work begins", "Item 4 — text", "Write the agreed milestone and payment terms."], ["pr.f.h2", "Pricing page — quick answers", "Heading", "Quick answers"], ["pr.f.1q", "Pricing page — quick answers", "Question 1", "Why don’t you show a fixed price for every service?"], ["pr.f.1a", "Pricing page — quick answers", "Answer 1", "Every brief is different in audience, content, languages and integrations. A short written scope lets us agree a price that matches the real work."], ["pr.f.2q", "Pricing page — quick answers", "Question 2", "Do I have to buy the full package?"], ["pr.f.2a", "Pricing page — quick answers", "Answer 2", "No. You can start with one focused task and add related work later."], ["pr.f.3q", "Pricing page — quick answers", "Question 3", "Can I ask for multiple concepts?"], ["pr.f.3a", "Pricing page — quick answers", "Answer 3", "Yes — the number of concepts is agreed in the proposal, so the scope and revisions stay clear."], ["pr.cta.h", "Pricing page — bottom banner", "Heading", "Get a clear project quote."], ["pr.cta.p", "Pricing page — bottom banner", "Text", "Send a short brief and the key details you already have."], ["pr.cta.b", "Pricing page — bottom banner", "Button", "Send a brief →"], ["ab.eb", "About page", "Label", "About · ShoaibScale"], ["ab.h1", "About page", "Main heading", "Practical digital support, with a clear point of contact."], ["ab.p", "About page", "Intro text", "ShoaibScale is an independent digital studio serving businesses that need clearer content, better customer journeys or useful internal tools."], ["ab.tag", "About page", "Card tag", "Solo-led project delivery"], ["ab.what.eb", "About page", "Right column — label", "What I do"], ["ab.p1", "About page", "Paragraph 1", "I work across landing pages, business websites, content writing, translation, AI chatbots and custom digital systems. For industrial and B2B teams, that can include catalogues, operational dashboards and workflow portals."], ["ab.p2", "About page", "Paragraph 2", "The process starts with the goal and the facts you can verify. Before design or development begins, the deliverables, timeline, price and review rounds should be written down so both sides know what to expect."], ["ab.m.1t", "About page", "Box 1 — title", "Clear scope"], ["ab.m.1d", "About page", "Box 1 — text", "Agree the deliverable before production."], ["ab.m.2t", "About page", "Box 2 — title", "Honest proof"], ["ab.m.2d", "About page", "Box 2 — text", "Use real examples and approved claims."], ["ab.m.3t", "About page", "Box 3 — title", "Simple handoff"], ["ab.m.3d", "About page", "Box 3 — text", "Explain files, access and next steps."], ["ab.m.4t", "About page", "Box 4 — title", "Right-size the solution"], ["ab.m.4d", "About page", "Box 4 — text", "Build what the brief actually needs."], ["ab.w.eb", "About page — working together", "Label", "Working together"], ["ab.w.h2", "About page — working together", "Heading", "From first message to handover."], ["ab.w.1t", "About page — working together", "Step 1 — title", "Discovery"], ["ab.w.1d", "About page — working together", "Step 1 — text", "Audience, problem, desired action."], ["ab.w.2t", "About page — working together", "Step 2 — title", "Proposal"], ["ab.w.2d", "About page — working together", "Step 2 — text", "Scope, price, schedule and revisions."], ["ab.w.3t", "About page — working together", "Step 3 — title", "Build"], ["ab.w.3d", "About page — working together", "Step 3 — text", "Draft, review and agreed changes."], ["ab.w.4t", "About page — working together", "Step 4 — title", "Handover"], ["ab.w.4d", "About page — working together", "Step 4 — text", "Final files and basic usage notes."], ["ab.cta.h", "About page", "Banner — heading", "Let’s scope the right first step."], ["ab.cta.p", "About page", "Banner — text", "Share what you’re trying to improve and what you already have."], ["ab.cta.b", "About page", "Banner — button", "Contact ShoaibScale →"], ["ct.eb", "Contact page", "Label", "Contact · Project inquiry"], ["ct.h1", "Contact page", "Main heading", "Tell me what you’re trying to get done."], ["ct.p", "Contact page", "Intro text", "Share the business goal, who the work is for and what materials you already have. You’ll get a reply about fit, scope and next steps."], ["ct.dk.h", "Contact page", "Dark card — heading", "Make the first message simple."], ["ct.dk.p", "Contact page", "Dark card — text", "You don’t need a perfect brief. Start with the problem or result you care about."], ["ct.dk.1t", "Contact page", "Dark card — item 1 title", "Useful to include"], ["ct.dk.1d", "Contact page", "Dark card — item 1 text", "Service · audience · deadline · links or examples"], ["ct.dk.2t", "Contact page", "Dark card — contact title", "Contact details"], ["ct.dk.3t", "Contact page", "Dark card — item 3 title", "What happens next"], ["ct.dk.3d", "Contact page", "Dark card — item 3 text", "You’ll get a reply by email about fit, scope and next steps."], ["ct.f.h", "Contact page", "Form — heading", "Project inquiry"], ["ct.f.p", "Contact page", "Form — text", "Tell us about your project and we’ll reply by email."], ["ct.f.btn", "Contact page", "Form — button", "Send inquiry →"], ["faq.eb", "FAQ page", "Label", "Help & policies"], ["faq.h1", "FAQ page", "Main heading", "Answers and policy pages."], ["faq.p", "FAQ page", "Intro text", "Quick answers about quotes, revisions and how projects are run, plus our terms and privacy notice."], ["faq.h2", "FAQ page", "Questions heading", "Frequently asked questions"], ["faq.1q", "FAQ page", "Question 1", "What should I send before getting a quote?"], ["faq.1a", "FAQ page", "Answer 1", "Tell me your service, target audience, desired outcome, deadline and any reference material or existing content."], ["faq.2q", "FAQ page", "Question 2", "How do project revisions work?"], ["faq.2a", "FAQ page", "Answer 2", "Revision rounds are agreed in the proposal before work starts. Feedback within the agreed scope is included; new requests are quoted separately."], ["faq.3q", "FAQ page", "Question 3", "Do you offer landing pages, content and chatbots?"], ["faq.3a", "FAQ page", "Answer 3", "Yes — landing pages, business websites, content writing, translation and AI chatbots, each scoped around your goal."], ["faq.4q", "FAQ page", "Question 4", "Can you build industrial software and dashboards?"], ["faq.4a", "FAQ page", "Answer 4", "Yes. ERP-style portals, inventory tools, machine-monitoring dashboards and compliance trackers; the workflow is discussed before scoping."], ["faq.t.h", "FAQ page", "Terms card — heading", "Terms & project agreement"], ["faq.t.p", "FAQ page", "Terms card — text", "How scope, payment, delivery, revisions, ownership and support are handled for each project."], ["faq.t.b", "FAQ page", "Terms card — button", "Read terms"], ["faq.v.h", "FAQ page", "Privacy card — heading", "Privacy notice"], ["faq.v.p", "FAQ page", "Privacy card — text", "What the inquiry and order forms collect, why we collect it, who can access it and how to request correction or deletion."], ["faq.v.b", "FAQ page", "Privacy card — button", "Read privacy notice"], ["faq.cta.h", "FAQ page", "Banner — heading", "Still unsure what to request?"], ["faq.cta.p", "FAQ page", "Banner — text", "Send a short description of the problem and we can scope the first step."], ["faq.cta.b", "FAQ page", "Banner — button", "Contact →"], ["terms.h", "Terms popup", "Popup title", "Terms & project agreement"], ["terms.1h", "Terms popup", "Section 1 — heading", "1. Scope & orders"], ["terms.1p", "Terms popup", "Section 1 — text", "Each project is based on the written scope agreed in chat or email. Work outside the agreed scope is quoted separately before it starts."], ["terms.2h", "Terms popup", "Section 2 — heading", "2. Payment"], ["terms.2p", "Terms popup", "Section 2 — text", "Payment terms are agreed in the written proposal. Work begins once the agreed payment is confirmed. Delivered files are released after payment is verified."], ["terms.3h", "Terms popup", "Section 3 — heading", "3. Revisions"], ["terms.3p", "Terms popup", "Section 3 — text", "Revision rounds are agreed in the proposal. Revisions must stay within the original brief; new requests are quoted separately."], ["terms.4h", "Terms popup", "Section 4 — heading", "4. Ownership"], ["terms.4p", "Terms popup", "Section 4 — text", "On full payment, rights to the final deliverables transfer to you. We may reference the project in our portfolio unless you ask us not to."], ["terms.5h", "Terms popup", "Section 5 — heading", "5. Cancellation & refunds"], ["terms.5p", "Terms popup", "Section 5 — text", "Cancellation and refund conditions are written into each proposal and depend on the work already completed."], ["terms.6h", "Terms popup", "Section 6 — heading", "6. Privacy"], ["terms.6p", "Terms popup", "Section 6 — text", "Your files and data are used only to deliver your project and are never sold."], ["terms.note", "Terms popup", "Bottom note", "Draft — have this reviewed before relying on it as legal text."], ["privacy.h", "Privacy popup", "Popup title", "Privacy notice"], ["privacy.1h", "Privacy popup", "Section 1 — heading", "What we collect"], ["privacy.1p", "Privacy popup", "Section 1 — text", "Name, email, phone, company, inquiry and order briefs, files you upload and payment receipts you submit."], ["privacy.2h", "Privacy popup", "Section 2 — heading", "How we use it"], ["privacy.2p", "Privacy popup", "Section 2 — text", "Only to reply to inquiries, deliver your orders, verify payments and support you. We never sell your data."], ["privacy.3h", "Privacy popup", "Section 3 — heading", "Who can see it"], ["privacy.3p", "Privacy popup", "Section 3 — text", "You and our admin team. Delivered files are released to you after payment verification."], ["privacy.5h", "Privacy popup", "Analytics — heading", "Site analytics"], ["privacy.5p", "Privacy popup", "Analytics — text", "We record basic visit information — device type, browser, pages viewed and, if you are logged in, your account email — to understand how the site is used. This is not shared with third parties."], ["privacy.4h", "Privacy popup", "Choices — heading", "Your choices"], ["privacy.4p", "Privacy popup", "Choices — text", "Ask us via Live Chat or the contact form to correct or delete your data."], ["privacy.note", "Privacy popup", "Bottom note", "Draft — have it reviewed before launch."], ["foot.faq", "Footer", "Link — FAQ", "FAQ"], ["foot.terms", "Footer", "Link — Terms", "Terms"], ["foot.privacy", "Footer", "Link — Privacy", "Privacy"], ["foot.copy", "Footer", "Copyright line", "© 2026 ShoaibScale · Independent digital studio."], ["acct.s1", "Customer account panel", "Stat 1 label", "Total orders"], ["acct.s2", "Customer account panel", "Stat 2 label", "Pending"], ["acct.s3", "Customer account panel", "Stat 3 label", "In progress"], ["acct.s4", "Customer account panel", "Stat 4 label", "Delivered"], ["acct.hist", "Customer account panel", "Order history title", "Order history"], ["acct.pi", "Customer account panel", "Personal information title", "Personal information"], ["acct.save", "Customer account panel", "Save changes button", "Save changes"], ["acct.sec", "Customer account panel", "Security title", "Security"], ["acct.pw", "Customer account panel", "Update password button", "Update password"], ["acct.since", "Customer account panel", "Member since label", "Member since"], ["acct.pay", "Customer account panel", "Submit payment proof button", "Submit payment proof"], ["acct.upd1", "Customer account panel", "Progress update title", "Work in progress update"], ["acct.upd2", "Customer account panel", "Delivery title", "Delivery from our team"], ["acct.inst", "Customer account panel", "Instructions label", "Instructions"], ["acct.revwin", "Customer account panel", "Revision countdown text", "Revision window closes in:"], ["acct.req", "Customer account panel", "Request revision button", "Request revision"], ["acct.appr", "Customer account panel", "Approve button", "Approve delivery"], ["pay.info", "Customer account panel", "Payment popup — info text", "Payment account details are shared in Live Chat once you place your order. Pay the exact amount, then upload the receipt below."], ["chat.h", "Live chat", "Chat title", "Support chat"], ["chat.sub", "Live chat", "Chat sub text", "Our team replies during business hours"], ["chat.welcome", "Live chat", "Welcome message", "Hi 👋 Share your project details and our team will reply here."], ["chat.auto", "Live chat", "Auto reply", "Thanks — we’ve received your message. A team member will reply here during business hours."], ["meta.title", "Brand & header", "Browser tab title", "ShoaibScale — Independent digital studio"]];
+const TM={};TXR.forEach(r=>TM[r[0]]=r);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+const dtm=t=>t?new Date(t).toLocaleString('en',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const dd=t=>t?new Date(t).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}):'—';
+const slug=s=>String(s).toLowerCase().replace(/ /g,'-');
+const usd=n=>'$'+Math.round(n||0).toLocaleString('en');
+const ago=t=>{if(!t)return'—';const s=Math.max(0,Math.round((Date.now()-t)/1000));if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return Math.floor(s/86400)+' d ago'};
+const dur=ms=>{if(!(ms>0))return'—';const s=Math.round(ms/1000);if(s<60)return'< 1 min';const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
+const STATUSES=['New','Awaiting Payment','Processing','Delivered','Revision Requested','Completed'];
+const SCOL={New:'#60a5fa','Awaiting Payment':'#fb923c',Processing:'#f5c04a',Delivered:'#34d399','Revision Requested':'#c084fc',Completed:'#2dd4bf'};
+const K={users:'siq_users',orders:'siq_orders',pays:'siq_pays',chat:'siq_chat',contacts:'siq_contacts'};
+const D={users:()=>LS.get(K.users,{}),orders:()=>LS.get(K.orders,[]),pays:()=>LS.get(K.pays,[]),chat:()=>LS.get(K.chat,[]),contacts:()=>LS.get(K.contacts,[])};
+const mut=(k,def,fn)=>{const d=LS.get(K[k],def);fn(d);return LS.set(K[k],d)};
+
+/* ---------------- password / lock ---------------- */
+function sha256js(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a))}var mp=Math.pow,mw=mp(2,32),i,j,result='',words=[],bl=ascii.length*8,hash=sha256js.h=sha256js.h||[],k=sha256js.k=sha256js.k||[],pc=k.length,comp={};
+for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return'';words[i>>2]|=j<<((3-i)%4)*8}
+words[words.length]=((bl/mw)|0);words[words.length]=bl;
+for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}
+for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16)}return result}
+async function sha(s){if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}return sha256js(unescape(encodeURIComponent(s)))}
+let fails=0,lockUntil=0;
+const unlocked=()=>sessionStorage.getItem('siq_admin')==='1';
+function applyLock(){const ok=unlocked();$('#lock').hidden=ok;$('#app').hidden=!ok;if(ok){try{$('#pw').blur()}catch(e){}render()}else setTimeout(()=>$('#pw').focus(),50)}
+$('#lf').onsubmit=async e=>{e.preventDefault();const er=$('#le');
+ if(Date.now()<lockUntil)return er.textContent='Bohat zyada koshishen — '+Math.ceil((lockUntil-Date.now())/1000)+' second baad try karein.';
+ const h=await sha(SALT+$('#pw').value);
+ if(h===PASS_HASH){fails=0;er.textContent='';$('#pw').value='';sessionStorage.setItem('siq_admin','1');applyLock()}
+ else{fails++;$('#pw').value='';er.textContent='Galat password.';if(fails>=5){lockUntil=Date.now()+30000;fails=0;er.textContent='5 galat koshishen — 30 second ke liye lock.'}}};
+$('#logout').onclick=()=>{sessionStorage.removeItem('siq_admin');closeM();applyLock()};
+
+/* ---------------- router ---------------- */
+let view='dash',fo={status:'',q:''},fp={state:''},fv={device:'',who:'',range:'',q:''},stab='brand';
+$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;render()};
+const typing=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.offsetParent!==null)};
+window.addEventListener('siq-change',e=>{
+ if(!unlocked()||$('#mod').classList.contains('on'))return;
+ const k=e.detail&&e.detail.key;
+ if(view==='site'||view==='blog')return navCounts();
+ if(view==='chat'&&$('#ci')&&$('#ci').value)return;
+ if(k==='siq_visits'&&!['dash','visits'].includes(view))return navCounts();
+ if(typing())return navCounts();
+ render()});
+setInterval(()=>{if(unlocked()&&['dash','visits'].includes(view)&&!typing()&&!$('#mod').classList.contains('on'))render()},20000);
+
+function render(){
+ $$('#nav .nv').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ navCounts();
+ ({dash:vDash,visits:vVisits,orders:vOrders,pays:vPays,users:vUsers,chat:vChat,contacts:vContacts,backup:vBackup,mod:vMod,log:vLog,site:vSite,blog:vBlog})[view]();
+}
+function navCounts(){
+ const o=D.orders(),p=D.pays(),newO=o.filter(x=>x.status==='New').length,pendP=p.filter(x=>x.state==='Pending verification').length;
+ const c1=$('#c-orders'),c2=$('#c-pays');c1.hidden=!newO;c1.textContent=newO;c2.hidden=!pendP;c2.textContent=pendP;
+ const on=VL().filter(ONLINE).length,c3=$('#c-vis');c3.hidden=!on;c3.textContent=on+' live';
+ const seen=LS.get('siq_admin_seen',{}),n=D.chat().filter(x=>x.me&&x.email&&x.at>(seen[x.email]||0)).length,c=$('#c-chat');c.hidden=!n;c.textContent=n}
+const bdg=s=>`<span class="bdg st-${slug(s)}">${esc(s)}</span>`;
+const userName=em=>{const u=D.users()[em];return u?u.name:em};
+const isPayApproved=oid=>D.pays().some(p=>String(p.orderId)===String(oid)&&p.state==='Verified');
+const ulog=a=>{const l=LS.get('siq_audit',[]);l.unshift({a,at:Date.now()});LS.set('siq_audit',l.slice(0,300))};
+function openM(){$('#mod').classList.add('on')}
+function closeM(){$('#mod').classList.remove('on')}
+$('#mod').onclick=e=>{if(e.target.id==='mod')closeM()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ---------------- visitors ---------------- */
+const VL=()=>Object.entries(window.VIS||{}).map(([id,v])=>({id,...v})).sort((a,b)=>(b.at||0)-(a.at||0));
+const ONLINE=v=>Date.now()-(v.last||v.at||0)<90000;
+const DI={Desktop:'🖥️',Mobile:'📱',Tablet:'📟'};
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const vWho=v=>v.email?(userName(v.email)+' · '+v.email):'Guest';
+const vPages=v=>Object.values(v.pg||{}).sort((a,b)=>a.at-b.at);
+const cntBy=(arr,fn)=>{const m={};arr.forEach(x=>{const k=fn(x);if(k===''||k==null)return;m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const barList=(en,total,lim=6)=>en.length?`<div class="rl">${en.slice(0,lim).map(([k,n])=>`<div class="it"><span>${esc(k)}</span><b>${n}</b><div class="trk"><i style="width:${total?Math.round(n/total*100):0}%"></i></div></div>`).join('')}</div>`:'<div class="mu">Abhi data nahi.</div>';
+function vStats(vs){
+ const t0=dayStart(Date.now()),today=vs.filter(v=>v.at>=t0);
+ return{total:vs.length,uniq:new Set(vs.map(v=>v.vid||v.id)).size,today:today.length,todayU:new Set(today.map(v=>v.vid||v.id)).size,online:vs.filter(ONLINE).length,
+  logged:new Set(vs.filter(v=>v.email).map(v=>v.email)).size,dev:cntBy(vs,v=>v.device),br:cntBy(vs,v=>v.browser),os:cntBy(vs,v=>v.os),ref:cntBy(vs,v=>v.ref||'Direct'),
+  pg:cntBy(vs.flatMap(v=>vPages(v)),p=>p.p),tz:cntBy(vs,v=>v.tz)}}
+const DCOL={Desktop:'#2563eb',Mobile:'#f59e0b',Tablet:'#a855f7'};
+const devBar=(dev,total)=>total?`<div class="bar">${dev.map(([k,n])=>`<span style="width:${n/total*100}%;background:${DCOL[k]||'#94a3b8'}"></span>`).join('')}</div><div class="lgd">${dev.map(([k,n])=>`<span><i style="background:${DCOL[k]||'#94a3b8'}"></i>${DI[k]||''} ${esc(k)}: <b style="color:var(--tx)">${n}</b> (${Math.round(n/total*100)}%)</span>`).join('')}</div>`:'<div class="mu">Abhi koi visitor nahi.</div>';
+function dayChart(vs){const out=[],now=dayStart(Date.now());for(let i=13;i>=0;i--){const a=now-i*864e5,n=vs.filter(v=>v.at>=a&&v.at<a+864e5).length;out.push([a,n])}
+ const mx=Math.max(1,...out.map(x=>x[1]));return `<div class="days">${out.map(([a,n],i)=>`<div class="${i===13?'t':''}" title="${dd(a)}: ${n}"><span>${n||''}</span><i style="height:${Math.max(2,n/mx*84)}px"></i><span>${new Date(a).getDate()}</span></div>`).join('')}</div>`}
+
+function vVisits(){
+ let vs=VL();const s0=vStats(vs);
+ const now=Date.now(),rg={today:dayStart(now),'7':now-7*864e5,'30':now-30*864e5};
+ if(fv.device)vs=vs.filter(v=>v.device===fv.device);
+ if(fv.who==='in')vs=vs.filter(v=>v.email);if(fv.who==='guest')vs=vs.filter(v=>!v.email);if(fv.who==='live')vs=vs.filter(ONLINE);
+ if(fv.range)vs=vs.filter(v=>v.at>=rg[fv.range]);
+ const q=fv.q.trim().toLowerCase();
+ if(q)vs=vs.filter(v=>[v.email,v.name,v.browser,v.os,v.ref,v.tz,v.device,v.vid,v.landing].join(' ').toLowerCase().includes(q));
+ $('#view').innerHTML=`<div class="hd"><h2>Visitors</h2><div class="tools"><button class="btn sm" data-vcsv>Export CSV</button><button class="btn sm bd" data-vclear>Clear log</button></div></div>
+ <div class="stats">
+  <div class="sc"><b>${s0.online}</b><span>Online now</span></div>
+  <div class="sc"><b>${s0.today}</b><span>Visits today</span></div>
+  <div class="sc"><b>${s0.todayU}</b><span>Unique visitors today</span></div>
+  <div class="sc"><b>${s0.total}</b><span>Total visits (last 2000)</span></div>
+  <div class="sc"><b>${s0.uniq}</b><span>Unique devices</span></div>
+  <div class="sc"><b>${s0.logged}</b><span>Logged-in users seen</span></div>
+ </div>
+ <div class="filters"><input id="vq" placeholder="Search email, browser, country, device…" value="${esc(fv.q)}" style="min-width:240px">
+  <select id="vd"><option value="">All devices</option>${['Desktop','Mobile','Tablet'].map(d=>`<option ${fv.device===d?'selected':''}>${d}</option>`).join('')}</select>
+  <select id="vw"><option value="">All visitors</option><option value="in" ${fv.who==='in'?'selected':''}>Logged-in (email known)</option><option value="guest" ${fv.who==='guest'?'selected':''}>Guests</option><option value="live" ${fv.who==='live'?'selected':''}>Online now</option></select>
+  <select id="vr"><option value="">All time</option><option value="today" ${fv.range==='today'?'selected':''}>Today</option><option value="7" ${fv.range==='7'?'selected':''}>Last 7 days</option><option value="30" ${fv.range==='30'?'selected':''}>Last 30 days</option></select></div>
+ <div class="tw">${vs.length?`<table><thead><tr><th>Visitor</th><th>Device</th><th>Browser · OS</th><th>Screen</th><th>Country / timezone</th><th>Source</th><th>Pages</th><th>Time on site</th><th>First seen</th><th>Status</th></tr></thead><tbody>${vs.slice(0,300).map(v=>`<tr class="clk" data-vis="${esc(v.id)}"><td>${v.email?`<b>${esc(userName(v.email))}</b><div class="mu" style="font-size:12px">${esc(v.email)}</div>`:`<b>Guest</b><div class="mu" style="font-size:12px">${esc((v.vid||'').slice(0,10))}${v.returning?' · returning':' · new'}</div>`}</td><td><span class="bdg dv-${esc(v.device)}">${DI[v.device]||''} ${esc(v.device||'?')}</span></td><td>${esc(v.browser||'?')}<div class="mu" style="font-size:12px">${esc(v.os||'')}</div></td><td>${esc(v.screen||'—')}</td><td>${esc(v.tz||'—')}<div class="mu" style="font-size:12px">${esc(v.lang||'')}</div></td><td>${esc(v.ref||'Direct')}</td><td>${vPages(v).length||1}</td><td>${dur((v.last||v.at)-v.at)}</td><td>${dtm(v.at)}</td><td>${ONLINE(v)?'<span class="bdg st-online">● Online</span>':`<span class="bdg st-offline">${ago(v.last||v.at)}</span>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Koi visit nahi mili.</div>'}</div>
+ <p class="note">Email sirf tab dikhta hai jab visitor site par login ho. Baqi sab guest dikhte hain (device ID se pehchane jate hain). Showing ${Math.min(vs.length,300)} of ${vs.length}.</p>`;
+ const keep=(id,fn)=>{const e=$(id);e.oninput=e.onchange=ev=>{fn(ev.target.value);const p=ev.target.selectionStart;vVisits();const n=$(id);if(n&&n.tagName==='INPUT'){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}};
+ keep('#vq',v=>fv.q=v);keep('#vd',v=>fv.device=v);keep('#vw',v=>fv.who=v);keep('#vr',v=>fv.range=v);
+}
+function visitModal(id){
+ const v=window.VIS&&window.VIS[id];if(!v)return;const pg=vPages(v),kv=(k,x)=>`<dt>${k}</dt><dd>${x}</dd>`;
+ const same=VL().filter(x=>x.vid&&x.vid===v.vid).length;
+ $('#mb').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${DI[v.device]||''} ${esc(vWho(v))}</h3>${ONLINE(v)?'<span class="bdg st-online">● Online</span>':`<span class="bdg st-offline">${ago(v.last||v.at)}</span>`}</div>
+ <dl class="kv">${kv('Device type',`<span class="bdg dv-${esc(v.device)}">${esc(v.device||'?')}</span>`)}${kv('Browser / OS',esc((v.browser||'?')+' · '+(v.os||'?')))}${kv('Screen / window',esc((v.screen||'?')+' · '+(v.vp||'?')+(v.touch?' · touch':'')))}
+ ${kv('Timezone',esc(v.tz||'—'))}${kv('Language',esc(v.lang||'—'))}${kv('Came from',esc(v.ref||'Direct / typed'))}${kv('Landing page',esc(v.landing||'home'))}
+ ${kv('First seen',dtm(v.at))}${kv('Last active',dtm(v.last||v.at))}${kv('Time on site',dur((v.last||v.at)-v.at))}
+ ${kv('Returning?',v.returning?'Yes — visit #'+(v.n||'?')+' from this device':'First visit from this device')}${kv('Total visits (this device)',same)}
+ ${kv('Device ID',esc(v.vid||'—'))}${v.email?kv('Account',esc(userName(v.email))+' · '+esc(v.email)):kv('Account','Guest — not logged in')}</dl>
+ <div class="mu" style="margin-bottom:6px">Pages viewed</div>
+ <div class="tlx">${pg.length?pg.map(p=>`<div class="d">${esc(p.p)} · ${dtm(p.at)}</div>`).join(''):'<div>—</div>'}</div>
+ <div class="row">${v.email?`<button class="btn b2 sm" data-user="${esc(v.email)}">Open user</button>`:''}<button class="btn sm" data-closem style="margin-left:auto">Close</button></div>`;openM()}
+function vcsv(){const q=x=>'"'+String(x??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+ const rows=[['First seen','Last active','Email','Name','Device','Browser','OS','Screen','Timezone','Language','Source','Landing','Pages','Returning','Device ID']].concat(VL().map(v=>[new Date(v.at).toISOString(),new Date(v.last||v.at).toISOString(),v.email||'',v.name||'',v.device,v.browser,v.os,v.screen,v.tz,v.lang,v.ref||'Direct',v.landing,vPages(v).map(p=>p.p).join(' > '),v.returning?'yes':'no',v.vid]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='visitors-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ---------------- dashboard ---------------- */
+function vDash(){
+ const o=D.orders(),p=D.pays(),u=Object.keys(D.users()).length,vs=VL(),vsx=vStats(vs);
+ const rev=o.filter(x=>x.status==='Completed').reduce((a,x)=>a+x.amt,0),pipe=o.filter(x=>x.status!=='Completed').reduce((a,x)=>a+x.amt,0);
+ const cnt=Object.fromEntries(STATUSES.map(s=>[s,o.filter(x=>x.status===s).length]));
+ const recent=[...o].sort((a,b)=>b.createdAt-a.createdAt).slice(0,6);
+ $('#view').innerHTML=`<div class="hd"><h2>Dashboard</h2></div>
+ <div class="stats">
+  <div class="sc"><b>${vsx.online}</b><span>Visitors online now</span></div>
+  <div class="sc"><b>${vsx.today}</b><span>Visits today</span></div>
+  <div class="sc"><b>${vsx.uniq}</b><span>Unique devices</span></div>
+  <div class="sc"><b>${o.length}</b><span>Total orders</span></div>
+  <div class="sc"><b>${p.filter(x=>x.state==='Pending verification').length}</b><span>Payments to verify</span></div>
+  <div class="sc"><b>${usd(rev)}</b><span>Completed revenue</span></div>
+  <div class="sc"><b>${usd(pipe)}</b><span>In pipeline</span></div>
+  <div class="sc"><b>${u}</b><span>Registered users</span></div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3>Visits — last 14 days</h3>${dayChart(vs)}</div>
+  <div class="panel"><h3>Devices</h3>${devBar(vsx.dev,vsx.total)}<div style="height:14px"></div><h3 style="font-size:15px">Top browsers</h3>${barList(vsx.br,vsx.total,4)}</div>
+ </div>
+ <div class="eq">
+  <div class="panel"><h3>Latest visitors</h3>${vs.length?`<div class="tw" style="border:0"><table style="min-width:0"><tbody>${vs.slice(0,7).map(v=>`<tr class="clk" data-vis="${esc(v.id)}"><td>${DI[v.device]||''} <b>${v.email?esc(userName(v.email)):'Guest'}</b><div class="mu" style="font-size:12px">${esc(v.email||(v.browser+' · '+v.os))}</div></td><td>${esc(v.device||'')}</td><td>${ONLINE(v)?'<span class="bdg st-online">● Online</span>':`<span class="mu" style="font-size:12px">${ago(v.at)}</span>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Abhi koi visitor nahi.</div>'}</div>
+  <div class="panel"><h3>Top pages viewed</h3>${barList(vsx.pg,vsx.pg.reduce((a,x)=>a+x[1],0),6)}<div style="height:14px"></div><h3 style="font-size:15px">Traffic sources</h3>${barList(vsx.ref,vsx.total,4)}</div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3>Recent orders</h3>${recent.length?`<div class="tw" style="border:0"><table><tbody>${recent.map(x=>`<tr class="clk" data-o="${esc(x.id)}"><td><b>${esc(x.id)}</b><div class="mu" style="font-size:13px">${esc(x.svc)}</div></td><td>${esc(userName(x.email))}</td><td>${usd(x.amt)}</td><td>${bdg(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Abhi koi order nahi.</div>'}</div>
+  <div class="panel"><h3>Order status</h3>${o.length?`<div class="bar">${STATUSES.filter(s=>cnt[s]).map(s=>`<span style="width:${cnt[s]/o.length*100}%;background:${SCOL[s]}"></span>`).join('')}</div><div class="lgd">${STATUSES.map(s=>`<span><i style="background:${SCOL[s]}"></i>${s}: <b style="color:var(--tx)">${cnt[s]}</b></span>`).join('')}</div>`:'<div class="empty">Data nahi hai.</div>'}</div>
+ </div>`;
+}
+
+/* ---------------- orders ---------------- */
+function vOrders(){
+ let o=[...D.orders()].sort((a,b)=>b.createdAt-a.createdAt);const q=fo.q.trim().toLowerCase();
+ if(fo.status)o=o.filter(x=>x.status===fo.status);
+ if(q)o=o.filter(x=>[x.id,x.svc,x.email,userName(x.email),x.contact&&x.contact.name].join(' ').toLowerCase().includes(q));
+ $('#view').innerHTML=`<div class="hd"><h2>Orders</h2><div class="tools"><button class="btn sm" data-csv>Export CSV</button></div></div>
+ <div class="filters"><input id="fq" placeholder="Search ID, customer, service…" value="${esc(fo.q)}" style="min-width:230px"><select id="fs"><option value="">All statuses</option>${STATUSES.map(s=>`<option ${fo.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="tw">${o.length?`<table><thead><tr><th>Order</th><th>Customer</th><th>Service</th><th>Amount</th><th>Delivery</th><th>Status</th></tr></thead><tbody>${o.map(x=>{
+   const locked=['Processing','Delivered'].includes(x.status)&&!isPayApproved(x.id);
+   return `<tr class="clk" data-o="${esc(x.id)}"><td><b>${esc(x.id)}</b><div class="mu" style="font-size:12px">${dd(x.createdAt)}</div></td><td>${esc(userName(x.email))}<div class="mu" style="font-size:12px">${esc(x.email)}</div></td><td>${esc(x.svc)}<div class="mu" style="font-size:12px">${esc(x.pkg)}</div></td><td>${usd(x.amt)}</td><td>${locked?'<span class="bdg st-awaiting-payment">🔒 Locked</span>':(isPayApproved(x.id)?'<span class="bdg st-verified">✓ Unlocked</span>':'<span class="mu">—</span>')}</td><td>${bdg(x.status)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Koi order nahi mila.</div>'}</div>
+ <p class="note">🔒 Locked = customer abhi files nahi dekh sakta. Payment verify karke unlock karein.</p>`;
+ $('#fq').oninput=e=>{fo.q=e.target.value;const pos=e.target.selectionStart;vOrders();const n=$('#fq');n.focus();n.setSelectionRange(pos,pos)};
+ $('#fs').onchange=e=>{fo.status=e.target.value;vOrders()};
+}
+function orderModal(id){
+ try{
+ const x=D.orders().find(o=>String(o.id)===String(id));if(!x){toast('Order nahi mila');return}
+ const pays=D.pays().filter(p=>String(p.orderId)===String(x.id)),payVerified=pays.some(p=>p.state==='Verified'),payPending=pays.some(p=>p.state==='Pending verification');
+ const lk=(c,t)=>`<div class="hint ${c}"><svg viewBox="0 0 24 24">${c==='ok'?'<path d="M20 6L9 17l-5-5"/>':'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'}</svg><span>${t}</span></div>`;
+ const dlvNote=payVerified?lk('ok','<b>Payment verified ✓</b> — customer ko asli files, instructions, download aur full preview mil raha hai.')
+  :payPending?lk('','<b>Payment pending</b> — customer ko sirf <b>watermarked preview</b> milta hai. Asli files locked hain. <b>Payments</b> tab se Verify karein.')
+  :lk('','<b>Payment proof nahi aaya</b> — customer ko sirf locked preview dikhega.');
+ const sum=x.amt!=null?x.amt:0,f=DL()[x.id]||{},fl=Object.values(f).flatMap(v=>v.files||[]);
+ const tl=[['Order placed',x.createdAt],['Payment proof submitted',(pays[0]||{}).at],['Payment verified',payVerified?((pays.find(p=>p.state==='Verified')||{}).at||1):0],['Delivered',x.deliveredAt]];
+ const kv=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`,c=x.contact||{};
+ $('#mb').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Order ${esc(x.id)}</h3>${bdg(x.status)}</div>
+ <div class="mu">${esc(x.svc)} · ${esc(x.pkg)} <span class="lockpill ${payVerified?'on':'off'}">${payVerified?'🔓 Unlocked':'🔒 Locked'}</span></div>
+ ${dlvNote}
+ <div class="tlx">${tl.map(([l,t])=>`<div class="${t?'d':''}">${l}${t&&t>1?' · '+dtm(t):''}</div>`).join('')}</div>
+ <dl class="kv">${kv('Customer',esc(c.name||userName(x.email)))}${kv('Email',esc(c.email||x.email||'—'))}${kv('Phone',esc(c.phone||(D.users()[x.email]||{}).phone||'—'))}
+ ${kv('Amount',usd(sum)+' (USD)')}${kv('Payment method',esc(x.method||'—'))}${kv('Placed',dtm(x.createdAt))}${kv('Deadline',esc(x.deadline||'—'))}
+ ${kv('Add-ons',x.addons&&x.addons.length?esc(x.addons.join(', ')):'—')}${kv('Attachment',esc(x.attachment)||'—')}${x.deliveredAt?kv('Delivered',dtm(x.deliveredAt)):''}
+ ${fl.length?kv('Shared files','<div class="fmini">'+fl.map(q=>`<span>${esc(q.name)}</span>`).join('')+'</div>'):''}</dl>
+ <div class="mu" style="margin-bottom:6px">Project brief</div><div class="brief">${esc(x.brief||'—')}</div>
+ ${pays.length?`<div class="mu" style="margin-bottom:6px">Payment proofs</div><div class="brief">${pays.map(p=>`${esc(p.cur)} ${Number(p.amount||0).toLocaleString('en')} · ${esc(p.method)} · <b>${esc(p.state)}</b>${p.receipt?`<br><img src="${p.receipt}" data-rcpt="${esc(p.id)}" alt="Receipt" class="rcpt" style="height:70px;width:auto;margin-top:6px">`:`<br><span class="mu">${esc(p.file||'no file')}</span>`}`).join('<hr style="border:0;border-top:1px solid var(--ln);margin:8px 0">')}</div>`:''}
+ <div id="dlvp"></div>
+ <div class="row"><select id="ns">${STATUSES.map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn b1" data-save-status="${esc(x.id)}">Update status &amp; save files</button>${payVerified?'':`<button class="btn b2" data-goto-pay="${esc(x.id)}">Go to Payment →</button>`}<button class="btn bd" data-del-order="${esc(x.id)}" style="margin-left:auto">Delete</button><button class="btn" data-closem>Close</button></div>`;
+ openM();dlvOpen(x.id);
+ }catch(err){console.error(err);toast('Order details load nahi huin: '+err.message)}
+}
+function csv(){const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const rows=[['ID','Customer','Email','Service','Package','Amount USD','Status','Payment Verified','Placed','Deadline']].concat(D.orders().map(o=>[o.id,userName(o.email),o.email,o.svc,o.pkg,o.amt,o.status,isPayApproved(o.id)?'Yes':'No',new Date(o.createdAt).toISOString(),o.deadline]));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='orders-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ---------------- payments ---------------- */
+const rcptThumb=(p,size=44)=>p&&p.receipt?`<img src="${p.receipt}" alt="Receipt" data-rcpt="${esc(p.id)}" class="rcpt" style="height:${size}px;width:${Math.round(size*1.45)}px">`:`<span class="mu" style="font-size:12px">${esc(p&&p.file||'—')}</span>`;
+function vPays(){
+ let p=[...D.pays()].sort((a,b)=>b.at-a.at);if(fp.state)p=p.filter(x=>x.state===fp.state);
+ $('#view').innerHTML=`<div class="hd"><h2>Payments</h2></div>
+ <div class="hint info"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> <span><b>Verify</b> karne par customer ka order <b>"Processing"</b> ho jata hai aur <b>asli files + instructions + download + real preview</b> unlock ho jate hain. <b>Reject</b> karne par order wapas <b>"Awaiting Payment"</b> aur files dobara lock.</span></div>
+ <div class="filters"><select id="fps"><option value="">All</option>${['Pending verification','Verified','Rejected'].map(s=>`<option ${fp.state===s?'selected':''}>${s}</option>`).join('')}</select></div>
+ <div class="tw">${p.length?`<table><thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Method</th><th>Receipt</th><th>State</th><th></th></tr></thead><tbody>${p.map(x=>`<tr><td><b>${esc(x.orderId)}</b><div class="mu" style="font-size:12px">${dtm(x.at)}</div></td><td>${esc(userName(x.email))}</td><td>${esc(x.cur)} ${Number(x.amount).toLocaleString('en')}</td><td>${esc(x.method)}</td><td>${rcptThumb(x)}</td><td>${bdg(x.state)}</td><td><div class="row">${x.state!=='Verified'?`<button class="btn sm b1" data-pv="${esc(x.id)}">🔓 Verify &amp; unlock</button>`:''}${x.state!=='Rejected'?`<button class="btn sm bd" data-pr="${esc(x.id)}">🔒 Reject &amp; lock</button>`:''}</div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Koi payment proof nahi.</div>'}</div>
+ <p class="note">Receipt par click karein full-size dekhne ke liye.</p>`;
+ $('#fps').onchange=e=>{fp.state=e.target.value;vPays()};
+}
+function setPay(id,state){
+ mut('pays',[],ps=>{const p=ps.find(x=>x.id===id);if(!p)return;p.state=state;
+  mut('orders',[],os=>{const o=os.find(x=>x.id===p.orderId);if(!o)return;
+   if(state==='Verified'&&['New','Awaiting Payment'].includes(o.status))o.status='Processing';
+   if(state==='Rejected'&&['Processing','Delivered'].includes(o.status))o.status='Awaiting Payment'})});
+ const _p=D.pays().find(x=>x.id===id);if(_p)syncUnlock(_p.orderId);
+ ulog('Payment '+id+' → '+state);
+ toast(state==='Verified'?'✓ Payment verified — customer download unlocked!':'✗ Payment rejected — order locked again');render();
+}
+
+/* ---------------- users / moderation ---------------- */
+const BL=()=>LS.get('siq_blacklist',[]),isBL=em=>BL().some(x=>x.email===em);
+const banOf=u=>u&&u.ban&&(!u.ban.until||Date.now()<u.ban.until)?u.ban:null;
+const stBadge=(em,u)=>isBL(em)?'<span class="bdg st-rejected">Blacklisted</span>':banOf(u)?'<span class="bdg st-rejected">Banned</span>':(u.warns||[]).length?`<span class="bdg st-awaiting-payment">${u.warns.length} warning${u.warns.length>1?'s':''}</span>`:'<span class="bdg st-verified">Active</span>';
+const setU=(em,fn)=>mut('users',{},us=>{if(us[em])fn(us[em])});
+function ask(title,fields,cb){$('#mb').innerHTML=`<h3>${title}</h3><div style="margin:14px 0;display:grid;gap:10px">${fields}</div><div class="row"><button class="btn b1" id="ok">Confirm</button><button class="btn" data-closem>Cancel</button></div>`;openM();$('#ok').onclick=cb}
+const RS='<textarea id="rs" rows="3" style="width:100%" placeholder="Reason / message (user ko dikhega)"></textarea>',DY='<select id="dy"><option value="0">Permanent</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select>';
+function doWarn(em){ask('Warn '+esc(userName(em)),RS,()=>{const r=$('#rs').value.trim();if(!r)return toast('Message likhein');setU(em,u=>(u.warns=u.warns||[]).push({msg:r,at:Date.now()}));ulog('Warned '+em+': '+r);closeM();toast('Warning sent');render()})}
+function doBan(em){ask('Ban '+esc(userName(em)),RS+DY,()=>{const d=+$('#dy').value,r=$('#rs').value.trim()||'Policy violation';setU(em,u=>u.ban={reason:r,at:Date.now(),until:d?Date.now()+d*864e5:0});ulog('Banned '+em+(d?' for '+d+'d':' permanently')+': '+r);closeM();toast('User banned');render()})}
+function doBL(em){ask('Blacklist '+esc(userName(em)),RS+'<p class="mu" style="font-size:13px">Email aur phone dono block ho jayenge — dobara signup/login nahi kar sakega.</p>',()=>{const r=$('#rs').value.trim()||'Blacklisted',u=D.users()[em]||{};LS.set('siq_blacklist',BL().filter(x=>x.email!==em).concat({email:em,phone:u.phone||'',name:u.name||'',reason:r,at:Date.now()}));ulog('Blacklisted '+em+': '+r);closeM();toast('User blacklisted');render()})}
+const actBtns=(em,u)=>`<button class="btn sm" data-warn="${esc(em)}">Warn</button>${banOf(u)?`<button class="btn sm" data-unban="${esc(em)}">Unban</button>`:`<button class="btn sm bd" data-ban="${esc(em)}">Ban</button>`}${isBL(em)?`<button class="btn sm" data-unbl="${esc(em)}">Remove blacklist</button>`:`<button class="btn sm bd" data-bl="${esc(em)}">Blacklist</button>`}`;
+function vUsers(){
+ const us=Object.entries(D.users()).sort((a,b)=>b[1].created-a[1].created),os=D.orders(),vs=VL();
+ $('#view').innerHTML=`<div class="hd"><h2>Users</h2><span class="mu">${us.length} registered</span></div>
+ <div class="tw">${us.length?`<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Orders</th><th>Last device</th><th>Joined</th><th>Status</th><th></th></tr></thead><tbody>${us.map(([em,u])=>{const lv=vs.find(v=>v.email===em);return `<tr><td><b>${esc(u.name)}</b></td><td>${esc(em)}</td><td>${esc(u.phone)}</td><td>${os.filter(o=>o.email===em).length}</td><td>${lv?`${DI[lv.device]||''} ${esc(lv.device)} · ${esc(lv.browser||'')}<div class="mu" style="font-size:12px">${ago(lv.last||lv.at)}</div>`:'<span class="mu">—</span>'}</td><td>${dd(u.created)}</td><td>${stBadge(em,u)}</td><td><div class="row"><button class="btn sm b1" data-user="${esc(em)}">Manage</button><button class="btn sm bd" data-del-user="${esc(em)}">Delete</button></div></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Abhi koi user register nahi hua.</div>'}</div>
+ <p class="note">Passwords hashed hain, isliye dikhaye nahi ja sakte.</p>`;
+}
+function userModal(em){const u=D.users()[em];if(!u)return;const os=D.orders().filter(o=>o.email===em),b=banOf(u),vs=VL().filter(v=>v.email===em);
+ $('#mb').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${esc(u.name)}</h3>${stBadge(em,u)}</div><div class="mu">${esc(em)}</div>
+ <dl class="kv"><dt>Phone</dt><dd>${esc(u.phone)}</dd><dt>Company</dt><dd>${esc(u.company)||'—'}</dd><dt>Country</dt><dd>${esc(u.country)||'—'}</dd><dt>Joined</dt><dd>${dtm(u.created)}</dd><dt>Orders</dt><dd>${os.length} · ${usd(os.reduce((a,o)=>a+o.amt,0))}</dd>
+ <dt>Site visits</dt><dd>${vs.length}${vs[0]?' · last '+dtm(vs[0].last||vs[0].at)+' on '+esc(vs[0].device)+' ('+esc(vs[0].browser)+')':''}</dd>${b?`<dt>Ban</dt><dd>${esc(b.reason)}${b.until?' · until '+dd(b.until):' · permanent'}</dd>`:''}</dl>
+ ${(u.warns||[]).length?`<div class="mu" style="margin-bottom:6px">Warnings</div><div class="brief">${u.warns.map(w=>dd(w.at)+' — '+esc(w.msg)+(w.ack?' ✓ seen':' (not seen yet)')).join('\n')}</div>`:''}
+ <div class="mu" style="margin-bottom:6px">Internal note (sirf admin)</div><textarea id="nt" rows="3" style="width:100%;margin-bottom:14px">${esc(u.note)}</textarea>
+ <div class="row"><button class="btn b1 sm" data-savenote="${esc(em)}">Save note</button>${actBtns(em,u)}<button class="btn sm" data-closem style="margin-left:auto">Close</button></div>`;openM()}
+function vMod(){
+ const us=Object.entries(D.users()),bl=BL(),fl=us.filter(([e,u])=>banOf(u)||(u.warns||[]).length);
+ $('#view').innerHTML=`<div class="hd"><h2>Moderation</h2></div>
+ <div class="panel"><h3>Blacklist (${bl.length})</h3>${bl.length?`<div class="tw"><table><thead><tr><th>User</th><th>Phone</th><th>Reason</th><th>Date</th><th></th></tr></thead><tbody>${bl.map(x=>`<tr><td>${esc(x.name)}<div class="mu" style="font-size:12px">${esc(x.email)}</div></td><td>${esc(x.phone)}</td><td>${esc(x.reason)}</td><td>${dd(x.at)}</td><td><button class="btn sm" data-unbl="${esc(x.email)}">Remove</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="mu">Koi blacklisted user nahi.</div>'}</div>
+ <div class="panel"><h3>Warned / banned users (${fl.length})</h3>${fl.length?`<div class="tw"><table><tbody>${fl.map(([em,u])=>`<tr><td><b>${esc(u.name)}</b><div class="mu" style="font-size:12px">${esc(em)}</div></td><td>${stBadge(em,u)}</td><td><button class="btn sm b1" data-user="${esc(em)}">Manage</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="mu">Koi flagged user nahi.</div>'}</div>
+ <p class="note">Warn → popup (user "I understand" dabata hai), Ban → logout + login block, Blacklist → email aur phone dono signup/login se block.</p>`;
+}
+function vLog(){const l=LS.get('siq_audit',[]);$('#view').innerHTML=`<div class="hd"><h2>Activity log</h2><button class="btn sm bd" data-clog>Clear</button></div><div class="tw">${l.length?`<table><tbody>${l.map(x=>`<tr><td style="white-space:nowrap" class="mu">${dtm(x.at)}</td><td>${esc(x.a)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Abhi koi activity nahi.</div>'}</div>`}
+
+/* ---------------- chat ---------------- */
+let cur=null;
+const bub=m=>`<div class="m ${m.me?'':'sup'}"><b style="font-size:12px;color:var(--pr)">${m.me?esc(m.name||'Customer'):'You'}</b><br>${m.text?esc(m.text):''}${m.file?`<div class="mu">📎 ${esc(m.file.name)} (${(m.file.size/1024).toFixed(1)} KB)</div>`:''}<small>${dtm(m.at)}</small></div>`;
+function vChat(){
+ const g={};D.chat().forEach(x=>{if(x.email)(g[x.email]=g[x.email]||[]).push(x)});
+ const cv=Object.entries(g).sort((a,b)=>b[1][b[1].length-1].at-a[1][a[1].length-1].at),users=D.users(),seen=LS.get('siq_admin_seen',{});
+ if(!cur||!g[cur])cur=cv.length?cv[0][0]:null;
+ const un=m=>m.filter(x=>x.me&&x.at>(seen[x.email]||0)).length;
+ const list=cv.map(([em,m])=>{const u=users[em]||{name:em},l=m[m.length-1],n=em===cur?0:un(m);return `<button class="cv ${em===cur?'on':''}" data-cv="${esc(em)}"><b>${esc(u.name)}</b>${n?`<span class="cnt">${n}</span>`:'<span></span>'}<small>${esc(l.text||'📎 '+(l.file&&l.file.name))}</small></button>`}).join('')||'<div class="empty">Abhi kisi user ne message nahi kiya.</div>';
+ let win='<div class="tw"><div class="empty">Koi conversation select karein.</div></div>';
+ if(cur){const u=users[cur]||{name:cur,phone:''},m=g[cur],os=D.orders().filter(o=>o.email===cur);seen[cur]=Date.now();LS.set('siq_admin_seen',seen);
+  win=`<div class="cw-h"><div><b style="font-size:17px">${esc(u.name)}</b> ${stBadge(cur,u)}<div class="mu" style="font-size:13px">${esc(cur)} · ${esc(u.phone)} · ${esc([u.company,u.country].filter(Boolean).join(', '))||'—'} · Joined ${dd(u.created)} · ${os.length} orders</div></div><div class="row">${actBtns(cur,u)}<button class="btn sm" data-user="${esc(cur)}">Profile</button></div></div>
+  <div class="msgs" id="msgs">${m.map(bub).join('')}</div>
+  <div class="send"><input id="ci" placeholder="${esc(u.name)} ko reply likhein…"><button class="btn b1" id="cs">Send</button></div>`}
+ $('#view').innerHTML=`<div class="hd"><h2>Live chat</h2>${cur?'<button class="btn sm bd" id="cc">Clear this chat</button>':''}</div><div class="cl"><div class="cvs">${list}</div><div style="min-width:0">${win}</div></div>`;
+ navCounts();if(!cur)return;
+ const box=$('#msgs');box.scrollTop=box.scrollHeight;
+ const go=()=>{const t=$('#ci').value.trim();if(!t)return;mut('chat',[],c=>c.push({text:t,at:Date.now(),me:false,email:cur,name:'Support'}));vChat();$('#ci').focus()};
+ $('#cs').onclick=go;$('#ci').onkeydown=e=>{if(e.key==='Enter')go()};
+ $('#cc').onclick=()=>{const c=cur;if(confirm('Is user ki chat delete karein?')){LS.set(K.chat,D.chat().filter(m=>m.email!==c));vChat()}};
+}
+function vContacts(){
+ const c=[...D.contacts()].sort((a,b)=>b.at-a.at);
+ $('#view').innerHTML=`<div class="hd"><h2>Contact messages</h2></div>
+ ${c.length?c.map(x=>`<div class="panel"><div class="row" style="justify-content:space-between"><div><b>${esc(x.name)}</b> · <a href="mailto:${esc(x.email)}" style="color:var(--pr)">${esc(x.email)}</a></div><span class="mu">${dtm(x.at)}</span></div><div class="mu" style="margin:4px 0 10px">Topic: ${esc(x.topic)}</div><div class="brief" style="margin-bottom:12px">${esc(x.msg)}</div><button class="btn sm bd" data-del-contact="${x.at}">Delete</button></div>`).join(''):'<div class="tw"><div class="empty">Koi message nahi.</div></div>'}`;
+}
+
+/* ---------------- backup ---------------- */
+const CUSTOMER_KEYS=['siq_users','siq_orders','siq_pays','siq_chat','siq_contacts','siq_dlv','siq_blacklist','siq_seq','siq_audit','siq_admin_seen'];
+function vBackup(){
+ $('#view').innerHTML=`<div class="hd"><h2>Backup &amp; data</h2></div>
+ <div class="panel"><h3>Export</h3><p class="mu" style="margin-bottom:12px">Website settings (text, logo, portfolio, services…) + customers, orders, payments, chat, contacts ek JSON file mein download karein.</p><button class="btn b1" id="ex">Download backup</button></div>
+ <div class="panel"><h3>Import</h3><p class="mu" style="margin-bottom:12px">Pehle ka backup wapas load karein (mojooda data replace ho jayega).</p><input type="file" id="im" accept="application/json"></div>
+ <div class="panel"><h3>Danger zone</h3><p class="mu" style="margin-bottom:12px">Sirf customer data (users, orders, payments, chat, messages, files) delete hota hai. Website ki settings (logo, text, portfolio) safe rehti hain.</p><button class="btn bd" id="wipe">Delete customer data</button></div>`;
+ $('#ex').onclick=()=>{const out={};LS.keys().filter(k=>k.startsWith('siq_')&&k!=='siq_sess').forEach(k=>out[k]=LS.get(k,null));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='shoaibscale-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Backup downloaded')};
+ $('#im').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(typeof d!=='object'||!d)throw 0;const ks=Object.keys(d).filter(k=>k.startsWith('siq_')&&k!=='siq_sess');if(!ks.length)throw 0;if(!confirm(ks.length+' keys import honge aur mojooda data replace hoga. Continue?'))return;ks.forEach(k=>LS.set(k,d[k]));toast('Backup restored');render()}catch(x){toast('Invalid backup file')}};r.readAsText(f)};
+ $('#wipe').onclick=()=>{if(confirm('Sab customer data delete ho jayega. Pakka?')&&confirm('Aakhri baar — kya aap sach mein delete karna chahte hain?')){CUSTOMER_KEYS.forEach(k=>LS.del(k));try{firebase.database().ref('siq_files').remove();firebase.database().ref('siq_preview').remove();firebase.database().ref('siq_unlocked').remove()}catch(e){}toast('Customer data delete ho gaya');render()}};
+}
+
+/* ---------------- delivery / unlock ---------------- */
+const UREF=id=>firebase.database().ref('siq_unlocked/'+id),PREF=id=>firebase.database().ref('siq_preview/'+id);
+const TXT_RE=/^(text\/|application\/(json|javascript|xml))|\.(html?|css|js|json|txt|md|xml|svg|csv)$/i;
+function makePreview(f,dataUrl){return new Promise(res=>{
+ try{
+  if(/^data:image\/(png|jpeg|webp)/.test(dataUrl)){const im=new Image();im.onerror=()=>res(null);
+   im.onload=()=>{const s=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const x=c.getContext('2d');
+    x.drawImage(im,0,0,c.width,c.height);x.globalAlpha=.32;x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.globalAlpha=.5;x.fillStyle='#fff';x.font='700 '+Math.max(14,c.width/12)+'px sans-serif';x.textAlign='center';
+    x.save();x.translate(c.width/2,c.height/2);x.rotate(-.5);for(let i=-3;i<=3;i++)x.fillText('PREVIEW · UNPAID',0,i*c.height/5);x.restore();
+    res({kind:'image',type:'image/jpeg',data:c.toDataURL('image/jpeg',.45)})};im.src=dataUrl;return}
+  if(TXT_RE.test((f.type||'')+' '+f.name)||TXT_RE.test(f.name)){let t='';try{t=decodeURIComponent(escape(atob(dataUrl.split(',')[1])))}catch(e){try{t=atob(dataUrl.split(',')[1])}catch(_){}}
+   const n=Math.min(1500,Math.max(200,Math.floor(t.length*.15)));res({kind:'text',type:'text/plain',data:t.slice(0,n)+'\n\n… [PREVIEW ENDS — baqi content payment verify hone ke baad]'});return}
+ }catch(e){}
+ res({kind:'none'})})}
+async function syncUnlock(oid){const ok=isPayApproved(oid);try{if(ok)await UREF(oid).set(true);else await UREF(oid).remove()}catch(e){}}
+async function syncUnlockAll(){try{await Promise.all(D.orders().map(o=>syncUnlock(o.id)))}catch(e){}}
+const DST=['Processing','Delivered'],DL=()=>LS.get('siq_dlv',null)||{},FREF=id=>firebase.database().ref('siq_files/'+id);
+let dst=null;
+const fsz=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function dlvOpen(id){dst=null;dlvPanel(id);const s=$('#ns');if(s)s.onchange=()=>dlvPanel(id)}
+function dlvPanel(id){const st=$('#ns').value,p=$('#dlvp');if(!p)return;const all=DL()[id]||{};
+ if(!DST.includes(st)){dst=null;const prev=DST.filter(s=>all[s]&&((all[s].files||[]).length||all[s].note));
+  p.innerHTML=prev.length?`<div class="note" style="margin:0 0 12px">Pehle share kiya: ${prev.map(s=>s+' ('+(all[s].files||[]).length+' files'+(all[s].note?', instructions':'')+')').join(' · ')}. Edit karne ke liye status Processing ya Delivered chunein.</div>`:'';return}
+ const c=all[st]||{};dst={id,st,note:c.note||'',keep:[...(c.files||[])],add:[],rm:[]};
+ const isApproved=isPayApproved(id);
+ p.innerHTML=`<div class="panel" style="margin:0 0 14px;padding:16px;${isApproved?'border-color:#a7e3bd':'border-color:#f1c78c'}"><h3 style="font-size:17px;margin-bottom:2px">${st==='Delivered'?'📦 Delivery':'⚙️ Work in progress'} — files &amp; instructions</h3>
+ <div class="mu" style="font-size:12.5px;margin-bottom:10px">
+  ${isApproved?`✓ <b style="color:var(--ok)">Payment verified</b> — customer ko ye files turant dikhengi. HTML/code file upload karein to Preview mein live chalega.`:`🔒 <b style="color:var(--warn)">Payment NOT verified</b> — ye files save hongi lekin customer ko <b>nahi dikhengi</b> jab tak aap Payments tab se verify na karein.`}
+ </div>
+ <textarea id="dnote" rows="4" style="width:100%;margin-bottom:10px" placeholder="Instructions / notes (files kaise use karein, kya check karein…)">${esc(dst.note)}</textarea>
+ <input type="file" id="dfile" multiple style="width:100%"><div id="dfl" style="margin-top:10px"></div>
+ <div class="note" style="margin-top:6px">Images (PNG/JPG/WebP) auto-resize hoti hain. Har file max 4 MB, max 10 files. <b>"Update status &amp; save files"</b> dabane par sab save hoga.</div></div>`;
+ $('#dnote').oninput=e=>{dst.note=e.target.value};$('#dfile').onchange=dAdd;dList()}
+function dList(){const b=$('#dfl');if(!b||!dst)return;const rows=[...dst.keep.map((f,i)=>['k',i,f]),...dst.add.map((f,i)=>['a',i,f])];
+ b.innerHTML=rows.map(([t,i,f])=>`<div class="row" style="justify-content:space-between;padding:6px 10px;background:var(--bg3);border-radius:8px;margin-bottom:6px"><span>${/^image\//.test(f.type||'')?'🖼':'📎'} ${esc(f.name)} <span class="mu">· ${fsz(f.size)}${t==='a'?' · new':''}</span></span><button type="button" class="btn sm bd" data-drm="${t}${i}">Remove</button></div>`).join('')||'<div class="mu" style="font-size:13px">Abhi koi file nahi.</div>'}
+async function dAdd(e){const fl=[...e.target.files];e.target.value='';if(!dst)return;
+ for(const f of fl){if(dst.keep.length+dst.add.length>=10){toast('Max 10 files');break}
+  try{dst.add.push(await prepFile(f))}catch(er){toast(typeof er==='string'?er:f.name+' add nahi ho saki')}}dList()}
+function prepFile(f){return new Promise((res,rej)=>{if(f.size>25e6)return rej(f.name+': bohat bari file');const r=new FileReader();r.onerror=()=>rej();
+ r.onload=()=>{const fin=(data,type,name)=>data.length>5.6e6?rej(name+': 4 MB se chhoti file dein'):makePreview({name,type},data).then(pv=>res({id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,type,size:Math.round(data.length*.75),data,pv}));
+  if(/^image\/(png|jpeg|webp)$/.test(f.type)){const im=new Image();im.onerror=()=>rej(f.name+': image khul nahi saki');
+   im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    let out=c.toDataURL('image/webp',.88);if(!out.startsWith('data:image/webp'))out=c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.88);
+    const t=out.slice(5,out.indexOf(';')),ext={'image/webp':'webp','image/png':'png','image/jpeg':'jpg'}[t];fin(out,t,f.name.replace(/\.[^.]+$/,'')+'.'+ext)};im.src=r.result}
+  else fin(r.result,f.type||'application/octet-stream',f.name)};r.readAsDataURL(f)})}
+async function saveDlv(){if(!dst)return true;const{id,st}=dst,note=dst.note.trim();
+ try{await Promise.all(dst.add.map(f=>FREF(id).child(f.id).set({name:f.name,type:f.type,size:f.size,data:f.data})));await Promise.all(dst.add.map(f=>PREF(id).child(f.id).set({name:f.name,type:f.type,size:f.size,pv:f.pv||{kind:'none'}})));await Promise.all(dst.rm.map(fid=>Promise.all([FREF(id).child(fid).remove(),PREF(id).child(fid).remove()])))}
+ catch(e){toast('Files save nahi huin: '+(e&&e.message||e)+' — Firebase Rules mein "siq_files" ko read/write allow karein');return false}
+ const d=DL(),o=d[id]||{},prev=o[st],files=[...dst.keep,...dst.add.map(({data,pv,...m})=>m)];
+ if(note||files.length){const ch=!prev||prev.note!==note||dst.add.length||dst.rm.length;o[st]={note,files,at:ch?Date.now():prev.at};if(ch)ulog('Order '+id+' · '+st+': '+files.length+' file(s)'+(note?' + instructions':'')+' shared')}else delete o[st];
+ if(Object.keys(o).length)d[id]=o;else delete d[id];LS.set('siq_dlv',d);return true}
+async function saveStatus(id,btn){const st=$('#ns').value;btn.disabled=true;btn.textContent='Saving…';
+ if(!await saveDlv()){btn.disabled=false;btn.textContent='Update status & save files';return}
+ mut('orders',[],os=>{const o=os.find(y=>y.id===id);if(!o)return;if(st==='Delivered'&&o.status!=='Delivered')o.deliveredAt=Date.now();o.status=st});
+ ulog('Order '+id+' → '+st);closeM();
+ const approved=isPayApproved(id);syncUnlock(id);
+ toast('Status: '+st+(approved?' — customer can see files now':' — files locked (payment not verified)'));
+ render()}
+function dlvPurge(id){try{FREF(id).remove();PREF(id).remove();UREF(id).remove()}catch(e){}const d=DL();if(d[id]){delete d[id];LS.set('siq_dlv',d)}}
+
+/* =====================================================================
+   SITE EDITOR  (logo, hero, every text, portfolio + images, services, about, links, announcement)
+   ===================================================================== */
+const BR=()=>LS.get('siq_brand',{})||{};
+let txw=null,pfw=null,abw=null,sow=null,svw=null;
+const DEF_SV=[
+ {id:'landing',n:'Landing page design & development',d:'Focused pages that explain an offer and make the next step easy.',p:0,b:['Page structure and conversion copy','Responsive design and build','Forms, booking or WhatsApp CTA']},
+ {id:'sites',n:'Business websites & catalogues',d:'Professional websites for service businesses, manufacturers and suppliers.',p:0,b:['Company and service pages','Export catalogues and product pages','RFQ / enquiry forms']},
+ {id:'copy',n:'Content writing & copywriting',d:'Clear website, product and campaign content based on your actual offer.',p:0,b:['Website and landing-page copy','Product descriptions and FAQs','Proofread and tone-matched content']},
+ {id:'trans',n:'Translation & localization',d:'Translate for the audience and market—not just word for word.',p:0,b:['Website and product translation','Terminology and tone alignment','Language review with your glossary']},
+ {id:'bot',n:'AI chatbot development',d:'Answer approved FAQs, guide visitors and route complex queries to a person.',p:0,b:['Knowledge and FAQ setup','Website chat flows','Human escalation and handoff']},
+ {id:'erp',n:'ERP, inventory & business portals',d:'Web tools for operational processes that are hard to manage in spreadsheets.',p:0,b:['Orders, stock and dispatch workflows','Role-based views','Custom internal portals']},
+ {id:'dash',n:'Dashboards & machine monitoring',d:'Bring production, uptime and shift information into a useful view.',p:0,b:['Machine and operations dashboards','Downtime and shift reporting','Multi-site visibility']},
+ {id:'safety',n:'Safety & compliance trackers',d:'Make routine checklists, incidents and expiry dates easier to follow.',p:0,b:['Audit and inspection checklists','Incident logging','Certificate and expiry reminders']},
+ {id:'brand',n:'Brand systems & promo films',d:'Visual assets that help explain a company, product or production process.',p:0,b:['Brand identity and design assets','Factory / product promotional films','Short social-ready edits']}];
+const txInit=()=>{if(!txw)txw={...(LS.get('siq_texts',null)||{})}};
+const pfInit=()=>{if(!pfw)pfw=JSON.parse(JSON.stringify(LS.get('siq_portfolio',null)||[]));if(!abw)abw={...(LS.get('siq_about',null)||{})};if(!sow)sow={...(LS.get('siq_social',null)||{})};if(!svw)svw=JSON.parse(JSON.stringify(LS.get('siq_services',null)||DEF_SV)).map(s=>({...s,b:Array.isArray(s.b)?s.b:[]}))};
+const TABS=[['brand','Logo & hero'],['texts','All page text'],['portfolio','Portfolio'],['services','Services'],['about','About & contact'],['announce','Announcement bar'],['blog','Blog']];
+/* ---- blog ---- */
+let blw=null;
+const blInit=()=>{if(!blw)blw=JSON.parse(JSON.stringify(LS.get('siq_blog',null)||[]))};
+function blHTML(){blInit();
+ return `<h3>Blog posts</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Naya post: "+ Add post" dabayein, title aur text likhein, "Published" tick karein aur "Save blog" dabayein. Body mein: khali line = naya paragraph, "## " se heading, "- " se bullet point. Published post website ke Blog page par aa jata hai.</p>`+
+ (blw.length?'':`<p class="mu" style="margin-bottom:12px">Abhi koi post nahi.</p>`)+
+ blw.map((p,i)=>`<div class="pfi"><div class="row" style="margin-bottom:8px"><input data-blf="${i}" data-f="t" value="${esc(p.t)}" placeholder="Post title" style="flex:1;min-width:220px"><input data-blf="${i}" data-f="k" value="${esc(p.k)}" placeholder="Tag (e.g. Translation)" style="width:170px"><label class="mu row" style="font-size:12.5px"><input type="checkbox" data-blf="${i}" data-f="pub" ${p.pub?'checked':''}> Published</label></div>
+ <textarea data-blf="${i}" data-f="x" rows="2" style="width:100%;margin-bottom:8px" placeholder="Short summary (blog card aur Google description mein dikhega)">${esc(p.x)}</textarea>
+ <textarea data-blf="${i}" data-f="b" rows="12" style="width:100%;margin-bottom:8px" placeholder="Article text...">${esc(p.b)}</textarea>
+ <div class="row"><span class="mu" style="font-size:12px">${p.d?esc(p.d):'New (date save par lagegi)'}</span><div class="row" style="margin-left:auto"><button class="btn sm" data-blmv="${i},-1">↑</button><button class="btn sm" data-blmv="${i},1">↓</button><button class="btn sm bd" data-bldel="${i}">Delete</button></div></div></div>`).join('')+
+ `<div class="row"><button class="btn sm" data-bladd>+ Add post</button><button class="btn b1 sm" data-blsave>Save blog</button></div>`}
+const blSync=e=>{const t=e.target;if(!blw||!t.dataset||t.dataset.blf===undefined)return;const p=blw[+t.dataset.blf];if(p)p[t.dataset.f]=t.type==='checkbox'?t.checked:t.value};
+document.addEventListener('input',blSync);document.addEventListener('change',blSync);
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let x;
+ if(q('[data-bladd]')){blInit();blw.unshift({id:IDN(),t:'',k:'',x:'',b:'',pub:false,d:''});return $('#blp').innerHTML=blHTML()}
+ if(x=q('[data-bldel]')){if(!confirm('Ye post delete karein?'))return;blw.splice(+x.dataset.bldel,1);return $('#blp').innerHTML=blHTML()}
+ if(x=q('[data-blmv]')){const [i,d]=x.dataset.blmv.split(',').map(Number),j=i+d;if(j<0||j>=blw.length)return;[blw[i],blw[j]]=[blw[j],blw[i]];return $('#blp').innerHTML=blHTML()}
+ if(q('[data-blsave]')){const today=new Date().toISOString().slice(0,10);const out=blw.filter(p=>(p.t||'').trim()).map(p=>({...p,d:p.d||today}));if(LS.set('siq_blog',out)){blw=JSON.parse(JSON.stringify(out));ulog('Blog updated ('+out.length+' posts)');toast('Blog saved');$('#blp').innerHTML=blHTML()}}
+});
+
+function vBlog(){
+ $('#view').innerHTML=`<div class="hd"><h2>Blog</h2><span class="mu">Published post save karne ke 2-3 second baad website ke Blog page par aa jata hai.</span></div><div class="panel" id="blp">${blHTML()}</div>`;
+}
+function vSite(){
+ txInit();pfInit();
+ $('#view').innerHTML=`<div class="hd"><h2>Site editor</h2><span class="mu">Save karne ke 2-3 second baad website par change aa jata hai.</span></div>
+ <div class="subnav" id="subnav">${TABS.map(([k,l])=>`<button data-stab="${k}" class="${stab===k?'on':''}">${l}</button>`).join('')}</div><div id="stabbody"></div>`;
+ drawTab();
+}
+function drawTab(){const b=$('#stabbody');if(!b)return;$$('#subnav button').forEach(x=>x.classList.toggle('on',x.dataset.stab===stab));
+ b.innerHTML={brand:()=>`<div class="panel" id="brandp">${brandHTML()}</div><div class="panel" id="bq">${brandTextHTML()}</div>`,
+  texts:()=>`<div class="panel">${textsTopHTML()}<div id="txlist">${txListHTML('')}</div></div>`,
+  portfolio:()=>`<div class="panel" id="pfp">${pfHTML()}</div>`,
+  services:()=>`<div class="panel" id="svp">${svHTML()}</div>`,
+  about:()=>`<div class="panel" id="abp">${abHTML()}</div><div class="panel" id="sop">${soHTML()}</div>`,
+  blog:()=>`<div class="panel" id="blp">${blHTML()}</div>`,
+  announce:()=>{const a=LS.get('siq_announce',{text:'',on:false});return `<div class="panel"><h3>Announcement bar</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Site ke sabse upar green bar mein ek line (offer, notice, holiday…).</p><div class="row"><input id="at" value="${esc(a.text)}" placeholder="e.g. 20% off this week" style="flex:1;min-width:220px"><label class="row"><input type="checkbox" id="ao" ${a.on?'checked':''}> Show</label><button class="btn b1 sm" data-saveann>Save</button></div></div>`}}[stab]();
+}
+
+/* ---- text fields ---- */
+const cv=k=>typeof txw[k]==='string'&&txw[k]!==''?txw[k]:TM[k][3];
+function tfield(k){const r=TM[k];if(!r)return'';const d=r[3],v=cv(k),long=d.length>60||v.length>60||/\n/.test(v);
+ return `<label class="tl"><span>${esc(r[2])} <button type="button" class="rs" data-txr="${k}">↺ default</button></span>${long?`<textarea data-tx="${k}" rows="${Math.min(6,Math.ceil(v.length/70)+1)}">${esc(v)}</textarea>`:`<input data-tx="${k}" value="${esc(v)}">`}</label>`}
+const BQ=['brand.a','brand.b','brand.tag','meta.title','hero.eb','hero.h1a','hero.h1b','hero.p','hero.cta1','hero.cta2','hero.note'];
+function brandTextHTML(){return `<h3>Main headline &amp; brand name</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Logo ke saath wala naam, tagline ("Independent digital studio") aur homepage ki badi heading yahan se badlein. Heading ka part 2 site par green rang mein dikhta hai.</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${BQ.map(tfield).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn b1 sm" data-txsave>Save text changes</button><span class="mu" style="font-size:12.5px">"Heading — part 1" ke end mein ek space rakhein.</span></div>`}
+function textsTopHTML(){return `<h3>Every text on the website</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Homepage, services, portfolio, pricing, about, contact, FAQ, terms, privacy, footer, customer panel aur chat — sab ka text. Khali chhodne par default text rehta hai.</p>
+ <div class="row" style="margin-bottom:14px"><input id="tq" placeholder="Search text (e.g. hero, pricing, button)…" style="flex:1;min-width:220px"><button class="btn b1 sm" data-txsave>Save text changes</button><button class="btn sm bd" data-txreset>Reset all text to default</button></div>`}
+function txListHTML(q){q=(q||'').trim().toLowerCase();const g={};
+ TXR.forEach(r=>{if(q&&![r[0],r[1],r[2],cv(r[0])].join(' ').toLowerCase().includes(q))return;(g[r[1]]=g[r[1]]||[]).push(r[0])});
+ const names=Object.keys(g);if(!names.length)return'<div class="mu">Kuch nahi mila.</div>';
+ return names.map(n=>`<details class="grp" ${q?'open':''}><summary>${esc(n)} <span class="mu">(${g[n].length})</span></summary><div class="gb">${g[n].map(tfield).join('')}</div></details>`).join('')}
+function reTx(){const a=$('#bq'),b=$('#txlist');if(a)a.innerHTML=brandTextHTML();if(b)b.innerHTML=txListHTML(($('#tq')||{}).value)}
+function saveTexts(){const out={};
+ TXR.forEach(([k,,,d])=>{let v=txw[k];if(typeof v!=='string'||v==='')return;if(v.trim()===d.trim())return;if(/ $/.test(d)&&!/ $/.test(v))v+=' ';out[k]=v});
+ LS.set('siq_texts',out);txw={...out};ulog('Site text updated ('+Object.keys(out).length+' changed fields)');toast('Text saved — site par update ho raha hai');reTx()}
+
+/* ---- logo / hero image ---- */
+function brandHTML(){const b=BR(),box='height:%;';
+ const bx=h=>`class="imgbox" style="height:${h}px;margin-bottom:10px"`;
+ return `<h3>Logo &amp; hero image</h3>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+  <div><b>Logo</b><div class="mu" style="font-size:12.5px;margin:2px 0 8px">PNG / JPG / WebP / SVG · transparent PNG best · header + browser tab icon</div>
+   <div ${bx(110)}>${b.logo?`<img src="${b.logo}" alt="Logo preview" style="max-width:90%;max-height:90px;object-fit:contain">`:'<span class="mu">Abhi default text logo</span>'}</div>
+   <div class="row"><input type="file" id="logof" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="flex:1;min-width:0">${b.logo?'<button class="btn sm bd" data-brand-clear="logo">Remove</button>':''}</div>
+   <label class="row" style="margin-top:10px"><input type="checkbox" data-brand-text ${b.showText===false?'':'checked'}> Logo ke saath naam + tagline text bhi dikhayein</label></div>
+  <div><b>Hero image</b><div class="mu" style="font-size:12.5px;margin:2px 0 8px">Homepage hero ke right side ki badi image · landscape/square best</div>
+   <div ${bx(160)}>${b.hero?`<img src="${b.hero}" alt="Hero preview" style="width:100%;height:100%;object-fit:cover">`:'<span class="mu">Abhi koi image nahi (preview card dikhta hai)</span>'}</div>
+   <div class="row"><input type="file" id="herof" accept="image/png,image/jpeg,image/webp" style="flex:1;min-width:0">${b.hero?'<button class="btn sm bd" data-brand-clear="hero">Remove</button>':''}</div></div>
+ </div><p class="note">Upload karte hi save ho jata hai. Image khud chhoti kar di jati hai taake storage full na ho (max 8 MB).</p>`}
+function imgData(file,maxW,mode,q=.85){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej();r.onload=()=>{
+ if(file.type==='image/svg+xml')return r.result.length>3e5?rej('SVG 200 KB se chhota rakhein'):res(r.result);
+ const im=new Image();im.onerror=()=>rej('Image khul nahi saki');im.onload=()=>{const s=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+  const x=c.getContext('2d');if(mode!=='logo'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);
+  let out=mode==='logo'?c.toDataURL('image/png'):c.toDataURL('image/webp',q);if(mode!=='logo'&&!out.startsWith('data:image/webp'))out=c.toDataURL('image/jpeg',q);res(out)};im.src=r.result};r.readAsDataURL(file)})}
+async function brandUpload(kind,file){if(!file)return;if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(file.type))return toast('Sirf PNG, JPG, WebP ya SVG');if(file.size>8e6)return toast('File 8 MB se chhoti honi chahiye');
+ try{const d=await imgData(file,kind==='logo'?600:1400,kind),b=BR();b[kind]=d;if(!LS.set('siq_brand',b))return;ulog((kind==='logo'?'Logo':'Hero image')+' updated');toast((kind==='logo'?'Logo':'Hero image')+' save ho gaya');const p=$('#brandp');if(p)p.innerHTML=brandHTML()}catch(e){toast(typeof e==='string'?e:'Upload fail ho gaya')}}
+
+/* ---- portfolio ---- */
+function pfHTML(){pfInit();return `<h3>Portfolio projects</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Har project ke liye title, category, client, description, result aur <b>image upload</b> karein. Save ke baad Portfolio page aur homepage par dikhta hai. Koi project na ho to site demo projects dikhati hai.</p>`+
+ pfw.map((p,i)=>`<div class="pfi"><div class="row" style="margin-bottom:8px"><input data-pf="${i}" data-f="t" value="${esc(p.t)}" placeholder="Project title" style="flex:1;min-width:180px"><input data-pf="${i}" data-f="k" value="${esc(p.k)}" placeholder="Category (e.g. Websites)" style="width:170px"><input data-pf="${i}" data-f="c" value="${esc(p.c)}" placeholder="Client / industry" style="width:180px"></div>
+ <div class="row" style="margin-bottom:8px"><input data-pf="${i}" data-f="s" value="${esc(p.s)}" placeholder="Headline result, e.g. $12,000 in 3 months" style="flex:1;min-width:200px"><input data-pf="${i}" data-f="l" value="${esc(p.l)}" placeholder="Project link (optional)" style="flex:1;min-width:200px"></div>
+ <textarea data-pf="${i}" data-f="d" rows="2" style="width:100%;margin-bottom:8px" placeholder="What is this project? (1-2 lines)">${esc(p.d)}</textarea>
+ <textarea data-pf="${i}" data-f="r" rows="3" style="width:100%;margin-bottom:10px" placeholder="Results — one per line (e.g. 3x more leads)">${esc(p.r)}</textarea>
+ <div class="row"><div class="imgbox" style="width:120px;height:78px">${p.img?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`:'<span class="mu" style="font-size:12px">No image</span>'}</div>
+ <div style="display:grid;gap:6px"><input type="file" data-pfimg="${i}" accept="image/png,image/jpeg,image/webp" style="max-width:230px">${p.img?`<button class="btn sm bd" data-pfimgdel="${i}" style="width:fit-content">Remove image</button>`:''}</div>
+ <div class="row" style="margin-left:auto"><button class="btn sm" data-pfmv="${i},-1">↑</button><button class="btn sm" data-pfmv="${i},1">↓</button><button class="btn sm bd" data-pfdel="${i}">Delete</button></div></div></div>`).join('')+
+ `<div class="row"><button class="btn sm" data-pfadd>+ Add project</button><button class="btn b1 sm" data-pfsave>Save portfolio</button></div>`}
+
+/* ---- services ---- */
+const IDN=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function svHTML(){pfInit();return `<h3>Services &amp; prices (USD)</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Price <b>0</b> = "Request a quote" button dikhta hai. Price &gt; 0 = customer seedha "Order" kar sakta hai. Bullet points har line par ek.</p>`+
+ svw.map((s,i)=>`<div class="pfi"><div class="row" style="margin-bottom:8px"><input data-sv="${i}" data-f="n" value="${esc(s.n)}" placeholder="Service name" style="flex:1;min-width:220px"><label class="mu row" style="font-size:12.5px">Price USD <input data-sv="${i}" data-f="p" type="number" min="0" value="${+s.p||0}" style="width:110px"></label></div>
+ <textarea data-sv="${i}" data-f="d" rows="2" style="width:100%;margin-bottom:8px" placeholder="Short description">${esc(s.d)}</textarea>
+ <textarea data-sv="${i}" data-f="b" rows="3" style="width:100%;margin-bottom:8px" placeholder="Bullet points — one per line">${esc((s.b||[]).join('\n'))}</textarea>
+ <div class="row"><button class="btn sm" data-svmv="${i},-1">↑</button><button class="btn sm" data-svmv="${i},1">↓</button><button class="btn sm bd" data-svdel="${i}" style="margin-left:auto">Delete</button></div></div>`).join('')+
+ `<div class="row"><button class="btn sm" data-svadd>+ Add service</button><button class="btn b1 sm" data-svsave>Save services</button><button class="btn sm bd" data-svreset>Reset to default</button></div>`}
+
+/* ---- about + links ---- */
+const SOF=[['email','Email address'],['phone','Phone number'],['whatsapp','WhatsApp number with country code, digits only (e.g. 923001234567)'],['linkedin','LinkedIn profile link'],['fiverr','Fiverr profile link'],['upwork','Upwork profile link'],['instagram','Instagram link'],['facebook','Facebook link'],['x','X (Twitter) link'],['github','GitHub link'],['youtube','YouTube link'],['tiktok','TikTok link']];
+function abHTML(){pfInit();return `<h3>About section (your photo &amp; bio)</h3><div class="row" style="align-items:flex-start;gap:16px"><div style="width:130px">${abw.photo?`<img src="${abw.photo}" alt="" style="width:130px;height:130px;border-radius:18px;object-fit:cover">`:'<div class="imgbox" style="height:130px;font-size:12px;color:var(--mu)">No photo</div>'}</div><div style="flex:1;min-width:240px;display:grid;gap:8px"><input data-ab="name" value="${esc(abw.name)}" placeholder="Your name"><input data-ab="role" value="${esc(abw.role)}" placeholder="Your title, e.g. Founder &amp; Lead Developer"><textarea data-ab="bio" rows="4" placeholder="Short bio (leave empty to hide)">${esc(abw.bio)}</textarea><div class="row"><input type="file" data-abimg accept="image/png,image/jpeg,image/webp" style="max-width:230px">${abw.photo?'<button class="btn sm bd" data-abdel>Remove photo</button>':''}<button class="btn b1 sm" data-absave>Save about</button></div></div></div>`}
+function soHTML(){pfInit();return `<h3>Contact details &amp; social links</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Filled fields footer, About aur Contact page par logo ke roop mein aate hain. Khali fields hide rehte hain. WhatsApp se floating chat button bhi lagta hai.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">${SOF.map(([k,l])=>`<label class="mu" style="font-size:12.5px;display:grid;gap:4px">${l}<input data-so="${k}" value="${esc(sow[k])}" style="width:100%"></label>`).join('')}</div><div class="row" style="margin-top:14px"><button class="btn b1 sm" data-sosave>Save links</button></div>`}
+
+/* ---------------- global input / change handlers ---------------- */
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!d)return;
+ if(d.tx&&txw)txw[d.tx]=t.value;
+ if(t.id==='tq'){const l=$('#txlist');if(l)l.innerHTML=txListHTML(t.value)}
+ if(d.pf!==undefined&&pfw)pfw[+d.pf][d.f]=t.value;
+ if(d.ab&&abw)abw[d.ab]=t.value;
+ if(d.so&&sow)sow[d.so]=t.value;
+ if(d.sv!==undefined&&svw){const s=svw[+d.sv];if(d.f==='p')s.p=+t.value||0;else if(d.f==='b')s.b=t.value.split('\n').map(x=>x.trim()).filter(Boolean);else s[d.f]=t.value}});
+document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
+ if(t.id==='logof')return brandUpload('logo',t.files[0]);
+ if(t.id==='herof')return brandUpload('hero',t.files[0]);
+ if(d&&d.brandText!==undefined){const b=BR();b.showText=t.checked;LS.set('siq_brand',b);ulog('Logo text '+(t.checked?'on':'off'));return toast('Saved')}
+ if(d&&(d.pfimg!==undefined||d.abimg!==undefined)){const f=t.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type))return toast('PNG, JPG ya WebP image use karein');
+  try{if(d.abimg!==undefined){abw.photo=await imgData(f,600,'photo');$('#abp').innerHTML=abHTML()}else{pfw[+d.pfimg].img=await imgData(f,900,'photo',.8);$('#pfp').innerHTML=pfHTML();toast('Image add ho gayi — "Save portfolio" dabayein')}}catch(er){toast(typeof er==='string'?er:'Image process nahi ho saki')}}});
+
+document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
+ if(q('[data-closem]'))return closeM();
+ if(x=q('[data-stab]')){stab=x.dataset.stab;return drawTab()}
+ if(x=q('[data-vis]'))return visitModal(x.dataset.vis);
+ if(q('[data-vcsv]'))return vcsv();
+ if(q('[data-vclear]')){if(!confirm('Poora visitor log delete karein?'))return;firebase.database().ref('siq_visits').remove().then(()=>{window.VIS={};ulog('Visitor log cleared');toast('Visitor log clear');render()});return}
+ if(x=q('[data-o]'))return orderModal(x.dataset.o);
+ if(x=q('[data-save-status]'))return saveStatus(x.dataset.saveStatus,x);
+ if(x=q('[data-goto-pay]')){closeM();view='pays';render();return}
+ if(x=q('[data-del-order]')){if(!confirm('Order '+x.dataset.delOrder+' delete karein?'))return;const id=x.dataset.delOrder;
+  mut('orders',[],os=>{const i=os.findIndex(o=>o.id===id);if(i>-1)os.splice(i,1)});dlvPurge(id);closeM();toast('Order deleted');return render()}
+ if(x=q('[data-pv]'))return setPay(x.dataset.pv,'Verified');
+ if(x=q('[data-pr]'))return setPay(x.dataset.pr,'Rejected');
+ if(x=q('[data-del-user]')){const em=x.dataset.delUser;if(!confirm(em+' ka account delete karein?'))return;
+  mut('users',{},us=>{delete us[em]});toast('User deleted');return render()}
+ if(x=q('[data-del-contact]')){const at=+x.dataset.delContact;mut('contacts',[],c=>{const i=c.findIndex(m=>m.at===at);if(i>-1)c.splice(i,1)});toast('Deleted');return render()}
+ if(x=q('[data-cv]')){cur=x.dataset.cv;return vChat()}
+ if(x=q('[data-warn]'))return doWarn(x.dataset.warn);
+ if(x=q('[data-ban]'))return doBan(x.dataset.ban);
+ if(x=q('[data-bl]'))return doBL(x.dataset.bl);
+ if(x=q('[data-unban]')){const em=x.dataset.unban;setU(em,u=>{delete u.ban});ulog('Unbanned '+em);toast('Unbanned');closeM();return render()}
+ if(x=q('[data-unbl]')){const em=x.dataset.unbl;LS.set('siq_blacklist',BL().filter(b=>b.email!==em));setU(em,u=>{delete u.ban});ulog('Removed blacklist '+em);toast('Removed from blacklist');closeM();return render()}
+ if(x=q('[data-user]'))return userModal(x.dataset.user);
+ if(x=q('[data-savenote]')){setU(x.dataset.savenote,u=>{u.note=$('#nt').value});return toast('Note saved')}
+ if(q('[data-csv]'))return csv();
+ if(q('[data-clog]')){LS.set('siq_audit',[]);return render()}
+ if(x=q('[data-drm]')){if(!dst)return;const k=x.dataset.drm[0],i=+x.dataset.drm.slice(1);if(k==='k'){const f=dst.keep.splice(i,1)[0];if(f)dst.rm.push(f.id)}else dst.add.splice(i,1);return dList()}
+ if(x=q('[data-rcpt]')){const p=D.pays().find(y=>String(y.id)===String(x.dataset.rcpt));if(!p||!p.receipt)return;
+  $('#mb').innerHTML=`<div class="row" style="justify-content:space-between"><h3>Payment receipt — ${esc(p.orderId)}</h3><button class="btn" data-closem>Close</button></div>
+  <div class="mu" style="margin-bottom:10px">${esc(p.cur)} ${Number(p.amount).toLocaleString('en')} · ${esc(p.method)} · ${dtm(p.at)} · ${bdg(p.state)}</div>
+  <img src="${p.receipt}" alt="Payment receipt" style="max-width:100%;max-height:70vh;border-radius:12px;border:1px solid var(--ln);display:block;margin:0 auto">`;return openM()}
+ /* site editor */
+ if(x=q('[data-brand-clear]')){const k=x.dataset.brandClear;if(!confirm((k==='logo'?'Logo':'Hero image')+' hata dein? Site default par wapas chali jayegi.'))return;
+  const b=BR();delete b[k];LS.set('siq_brand',b);ulog((k==='logo'?'Logo':'Hero image')+' removed');toast('Removed');return $('#brandp').innerHTML=brandHTML()}
+ if(x=q('[data-txr]')){delete txw[x.dataset.txr];return reTx()}
+ if(q('[data-txsave]'))return saveTexts();
+ if(q('[data-txreset]')){if(!confirm('Sara text default par wapas?'))return;LS.del('siq_texts');txw={};ulog('Site text reset');toast('Reset ho gaya');return reTx()}
+ if(q('[data-saveann]')){LS.set('siq_announce',{text:$('#at').value.trim(),on:$('#ao').checked});ulog('Announcement updated');return toast('Announcement saved')}
+ if(q('[data-pfadd]')){pfw.push({t:'',k:'',c:'',s:'',d:'',r:'',l:'',img:''});return $('#pfp').innerHTML=pfHTML()}
+ if(x=q('[data-pfdel]')){if(!confirm('Delete this project?'))return;pfw.splice(+x.dataset.pfdel,1);return $('#pfp').innerHTML=pfHTML()}
+ if(x=q('[data-pfimgdel]')){pfw[+x.dataset.pfimgdel].img='';return $('#pfp').innerHTML=pfHTML()}
+ if(x=q('[data-pfmv]')){const[i,d]=x.dataset.pfmv.split(',').map(Number),j=i+d;if(j<0||j>=pfw.length)return;[pfw[i],pfw[j]]=[pfw[j],pfw[i]];return $('#pfp').innerHTML=pfHTML()}
+ if(q('[data-pfsave]')){const out=pfw.filter(p=>(p.t||'').trim());if(LS.set('siq_portfolio',out)){pfw=JSON.parse(JSON.stringify(out));ulog('Portfolio updated ('+out.length+')');toast('Portfolio saved');$('#pfp').innerHTML=pfHTML()}return}
+ if(q('[data-svadd]')){svw.push({id:IDN(),n:'New service',d:'',p:0,b:[]});return $('#svp').innerHTML=svHTML()}
+ if(x=q('[data-svdel]')){if(svw.length<2)return toast('Kam az kam 1 service chahiye');if(!confirm('Delete this service?'))return;svw.splice(+x.dataset.svdel,1);return $('#svp').innerHTML=svHTML()}
+ if(x=q('[data-svmv]')){const[i,d]=x.dataset.svmv.split(',').map(Number),j=i+d;if(j<0||j>=svw.length)return;[svw[i],svw[j]]=[svw[j],svw[i]];return $('#svp').innerHTML=svHTML()}
+ if(q('[data-svsave]')){if(svw.some(s=>!(s.n||'').trim()))return toast('Har service ka naam chahiye');LS.set('siq_services',svw.map(s=>({id:s.id||IDN(),n:s.n.trim(),d:s.d||'',p:+s.p||0,b:s.b||[]})));ulog('Services updated');return toast('Services saved')}
+ if(q('[data-svreset]')){if(!confirm('Default services wapas?'))return;LS.del('siq_services');svw=null;pfInit();ulog('Services reset');return $('#svp').innerHTML=svHTML()}
+ if(q('[data-abdel]')){abw.photo='';return $('#abp').innerHTML=abHTML()}
+ if(q('[data-absave]')){LS.set('siq_about',abw);ulog('About updated');return toast('About saved')}
+ if(q('[data-sosave]')){LS.set('siq_social',sow);ulog('Contact & social links updated');return toast('Links saved')}
+});
+applyLock();syncUnlockAll();
+</script>
+<script>
+FBREADY.then(ok=>{if(!ok)return;const s=document.createElement('script');s.textContent=document.getElementById('app-src').textContent;document.body.appendChild(s)});
+</script>
+</body></html>
