@@ -65,7 +65,7 @@ const SV=LS.get('siq_services',null)||[
  {id:'dash',n:'Dashboards & machine monitoring',d:'Bring production, uptime and shift information into a useful view.',p:0,b:['Machine and operations dashboards','Downtime and shift reporting','Multi-site visibility']},
  {id:'safety',n:'Safety & compliance trackers',d:'Make routine checklists, incidents and expiry dates easier to follow.',p:0,b:['Audit and inspection checklists','Incident logging','Certificate and expiry reminders']},
  {id:'brand',n:'Brand systems & promo films',d:'Visual assets that help explain a company, product or production process.',p:0,b:['Brand identity and design assets','Factory / product promotional films','Short social-ready edits']}];
-const AO=[['Source files',60],['SEO setup',90],['Copywriting',120],['Priority support',80]];
+const AO=[['Source files',0],['SEO setup',0],['Copywriting',0],['Priority support',0]];
 const renderSV=()=>{
  $p('#sg').innerHTML=SV.map((s,i)=>{const b=Array.isArray(s.b)?s.b:[];
   const act=+s.p>0?`<div class="pr"><div><small>Starting at</small><b>${money(+s.p)}</b></div><button class="btn b1" data-buy="${esc(s.id)}">Order</button></div>`:`<a class="ql" href="contact.html" data-quote="${esc(s.n)}">Request a quote →</a>`;
@@ -153,11 +153,11 @@ $p('#avf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!f.ty
 
 /* ---------- checkout (only for services that have a price) ---------- */
 const svcs=()=>SV.filter(s=>+s.p>0);
-$('#coao').innerHTML=AO.map(a=>`<label><input type="checkbox" data-n="${a[0]}" data-p="${a[1]}"> ${a[0]} <span style="margin-left:auto;color:var(--mu)">+$${a[1]}</span></label>`).join('');
+$('#coao').innerHTML=AO.map(a=>`<label><input type="checkbox" data-n="${a[0]}" data-p="${a[1]}"> ${a[0]} <span style="margin-left:auto;color:var(--mu)">Quoted separately</span></label>`).join('');
 const co={};
 function coCalc(){const f=$('#cof').elements,s=svcs().find(x=>x.id===f.service.value);if(!s)return;const m=+f.pkg.value,pk=f.pkg.options[f.pkg.selectedIndex].text,base=Math.round(s.p*m),ad=$$('#coao input:checked');
  co.s=s;co.pk=pk;co.ad=ad.map(a=>a.dataset.n);co.total=base+ad.reduce((a,c)=>a+ +c.dataset.p,0);
- $('#sl').innerHTML=`<div class="ln"><span>${esc(s.n)} — ${pk}</span><b>${money(base)}</b></div>`+ad.map(a=>`<div class="ln"><span>${a.dataset.n}</span><b>${money(+a.dataset.p)}</b></div>`).join('');$('#st').textContent=$('#tt').textContent=money(co.total)}
+ $('#sl').innerHTML=`<div class="ln"><span>${esc(s.n)} — ${pk}</span><b>${money(base)}</b></div>`+ad.map(a=>`<div class="ln"><span>${esc(a.dataset.n)}</span><b>Quoted separately</b></div>`).join('');$('#st').textContent=$('#tt').textContent=money(co.total)}
 function openCheckout(id){if(!svcs().length)return go('contact');requireAuth(()=>{const u=me(),f=$('#cof').elements;openM('co');$('#coerr').textContent='';f.fullname.value=u.name;f.email.value=sess;f.phone.value=u.phone;f.brief.value='';f.file.value='';$$('#coao input').forEach(c=>c.checked=false);
  $('#cosv').innerHTML=svcs().map(s=>`<option value="${esc(s.id)}">${esc(s.n)}</option>`).join('');if(svcs().some(s=>s.id===id))f.service.value=id;const t=new Date(Date.now()+864e5*8);f.deadline.value=t.toISOString().slice(0,10);f.deadline.min=new Date(Date.now()+864e5).toISOString().slice(0,10);coCalc()})}
 $('#cof').addEventListener('input',coCalc);
