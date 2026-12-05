@@ -299,6 +299,9 @@ function doDownload(oid){
   toast('Downloading '+files.length+' file(s)…');
 }
 
+/* Brief left-slide feedback for every clicked button. */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.classList.remove('tap-slide');void b.offsetWidth;b.classList.add('tap-slide');b.addEventListener('animationend',()=>b.classList.remove('tap-slide'),{once:true})},true);
+
 document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
  if(!q('#np,#bell,[data-open="notif"]'))$('#np').hidden=true;if(!q('#um,#hu'))$('#um').hidden=true;
  if(q('#hu')){e.preventDefault();const m=$('#um');m.hidden=!m.hidden;return}
