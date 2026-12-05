@@ -356,7 +356,7 @@ const GR=['g0','g1','g2c','g3c','g4','g5'];
 function pfCard(p){
  const im=/^data:image\//.test(p.img||'')?`<img class="pimg" src="${p.img}" alt="${esc(p.t)}" loading="lazy">`:`<div class="cover ${p.g||'g0'}"><div class="ca">${esc(p.k||'Project')}</div><div class="cb"></div></div>`;
  const l=U(p.l),rs=String(p.r||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
- return `<article class="card pfc">${im}<div class="pm2"><span class="chip">${esc(p.k||'Case study')}</span><small>${p.demo?'Prototype':'Case study'}</small></div><h3>${esc(p.t)}</h3><p>${p.c?`<b>${esc(p.c)}</b> · `:''}${esc(p.d)}</p>${p.s?`<span class="res">${esc(p.s)}</span>`:''}${rs.length?`<div class="rs">${rs.map(x=>esc(x)).join(' · ')}</div>`:''}${l?`<a class="vl" href="${esc(l)}" target="_blank" rel="noopener noreferrer">View project →</a>`:`<a class="vl" href="contact.html" data-quote="">Discuss a similar project →</a>`}</article>`}
+ return `<article class="card pfc">${im}<div class="pm2"><span class="chip">${esc(p.k||'Case study')}</span><small>${p.demo?'Prototype':(p.k==='Concept project'?'Concept':'Case study')}</small></div><h3>${esc(p.t)}</h3><p>${p.c?`<b>${esc(p.c)}</b> · `:''}${esc(p.d)}</p>${p.s?`<span class="res">${esc(p.s)}</span>`:''}${rs.length?`<div class="rs">${rs.map(x=>esc(x)).join(' · ')}</div>`:''}${l?`<a class="vl" href="${esc(l)}" target="_blank" rel="noopener noreferrer">View project →</a>`:`<a class="vl" href="contact.html" data-quote="">Discuss a similar project →</a>`}</article>`}
 let pfK='',abK='',soK='';
 function renderPF(){const a=PF(),k=JSON.stringify(a);if(k===pfK)return;pfK=k;
  const it=a.length?a.map((p,i)=>({...p,k:p.k||'Project',g:GR[i%6]})):DPF;
