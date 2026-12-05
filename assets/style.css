@@ -25,7 +25,7 @@ header{position:sticky;top:0;z-index:50;background:var(--card);backdrop-filter:b
 .bell{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;background:var(--card)}
 .bell b{position:absolute;top:-3px;right:-3px;background:rgba(239,68,68,0.12);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .bell.ring svg{animation:ring .7s}@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
-.burger{display:none;position:relative;width:auto;height:auto;border-radius:10px;padding:9px 16px;font-weight:600;border:1px solid var(--ln);background:var(--card);margin-left:auto}
+.burger{display:inline-flex;align-items:center;gap:7px;position:relative;width:auto;height:auto;border-radius:10px;padding:9px 16px;font-weight:600;border:1px solid var(--ln);background:var(--card);margin-left:auto}
 .ud,.nb{background:rgba(239,68,68,0.12);border-radius:99px;color:#fff}.ud{position:absolute;top:-3px;right:-3px;width:10px;height:10px}.nb{font-size:11px;padding:1px 7px;margin-left:6px}
 .drawer{overflow:auto;position:fixed;inset:0 0 0 auto;width:min(320px,86vw);background:var(--card);z-index:70;transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);padding:24px;border-left:1px solid var(--ln);display:flex;flex-direction:column;gap:2px}
 .drawer.on{transform:none}.drawer a{padding:13px 8px;border-bottom:1px solid var(--ln);font-weight:500}
@@ -291,3 +291,12 @@ a:hover{color:inherit}
  footer{padding-bottom:84px}
 }
 
+
+/* ShoaibScale: visible menu control + quick left-slide interaction */
+.burger{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;cursor:pointer;flex:none}
+.tap-slide{animation:tapSlideIn .2s ease-out both}
+@keyframes tapSlideIn{from{transform:translateX(-12px);opacity:.65}to{transform:translateX(0);opacity:1}}
+.drawer.on{animation:panelSlideFromLeft .2s ease-out both}
+.mod.on>div{animation:panelSlideFromLeft .2s ease-out both}
+@keyframes panelSlideFromLeft{from{transform:translateX(-18px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.tap-slide,.drawer.on,.mod.on>div{animation:none!important}}
