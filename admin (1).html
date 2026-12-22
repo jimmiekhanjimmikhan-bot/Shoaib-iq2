@@ -672,10 +672,10 @@ async function brandUpload(kind,file){if(!file)return;if(!/^image\/(png|jpeg|web
 /* ---- portfolio ---- */
 function pfHTML(){pfInit();return `<h3>Portfolio projects</h3><p class="mu" style="font-size:13px;margin-bottom:12px">Har project ke liye title, category, client, description, result aur <b>image upload</b> karein. Save ke baad Portfolio page aur homepage par dikhta hai. Koi project na ho to site demo projects dikhati hai.</p>`+
  pfw.map((p,i)=>`<div class="pfi"><div class="row" style="margin-bottom:8px"><input data-pf="${i}" data-f="t" value="${esc(p.t)}" placeholder="Project title" style="flex:1;min-width:180px"><input data-pf="${i}" data-f="k" value="${esc(p.k)}" placeholder="Category (e.g. Websites)" style="width:170px"><input data-pf="${i}" data-f="c" value="${esc(p.c)}" placeholder="Client / industry" style="width:180px"></div>
- <div class="row" style="margin-bottom:8px"><input data-pf="${i}" data-f="s" value="${esc(p.s)}" placeholder="Headline result, e.g. $12,000 in 3 months" style="flex:1;min-width:200px"><input data-pf="${i}" data-f="l" value="${esc(p.l)}" placeholder="Project link (optional)" style="flex:1;min-width:200px"></div>
+ <div class="row" style="margin-bottom:8px"><input data-pf="${i}" data-f="s" value="${esc(p.s)}" placeholder="Headline result (optional)" style="flex:1;min-width:180px"><input data-pf="${i}" data-f="l" value="${esc(p.l)}" placeholder="Live website / project URL" style="flex:1;min-width:220px"><button class="btn sm" type="button" data-pffetch="${i}">Fetch homepage image</button></div>
  <textarea data-pf="${i}" data-f="d" rows="2" style="width:100%;margin-bottom:8px" placeholder="What is this project? (1-2 lines)">${esc(p.d)}</textarea>
  <textarea data-pf="${i}" data-f="r" rows="3" style="width:100%;margin-bottom:10px" placeholder="Results — one per line (e.g. 3x more leads)">${esc(p.r)}</textarea>
- <div class="row"><div class="imgbox" style="width:120px;height:78px">${p.img?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`:'<span class="mu" style="font-size:12px">No image</span>'}</div>
+ <div class="row"><div class="imgbox" style="width:150px;height:92px;overflow:hidden">${p.img?`<img src="${esc(p.img)}" alt="Project preview" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:'<span class="mu" style="font-size:12px">Homepage image will appear here</span>'}</div>
  <div style="display:grid;gap:6px"><input type="file" data-pfimg="${i}" accept="image/png,image/jpeg,image/webp" style="max-width:230px">${p.img?`<button class="btn sm bd" data-pfimgdel="${i}" style="width:fit-content">Remove image</button>`:''}</div>
  <div class="row" style="margin-left:auto"><button class="btn sm" data-pfmv="${i},-1">↑</button><button class="btn sm" data-pfmv="${i},1">↓</button><button class="btn sm bd" data-pfdel="${i}">Delete</button></div></div></div>`).join('')+
  `<div class="row"><button class="btn sm" data-pfadd>+ Add project</button><button class="btn b1 sm" data-pfsave>Save portfolio</button></div>`}
@@ -702,6 +702,14 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!d)return;
  if(d.ab&&abw)abw[d.ab]=t.value;
  if(d.so&&sow)sow[d.so]=t.value;
  if(d.sv!==undefined&&svw){const s=svw[+d.sv];if(d.f==='p')s.p=+t.value||0;else if(d.f==='b')s.b=t.value.split('\n').map(x=>x.trim()).filter(Boolean);else s[d.f]=t.value}});
+async function fetchPortfolioImage(i){
+ const item=pfw[+i],url=String(item&&item.l||'').trim();if(!item||!url)return toast('Pehle live website URL add karein');
+ let target;try{target=new URL(/^https?:\\/\\//i.test(url)?url:'https://'+url)}catch(e){return toast('Valid website URL add karein')}
+ if(!['http:','https:'].includes(target.protocol))return toast('Sirf HTTP/HTTPS website links allowed hain');
+ toast('Homepage image fetch ho rahi hai…');
+ try{const res=await fetch('https://api.microlink.io/?url='+encodeURIComponent(target.href)+'&screenshot=false');if(!res.ok)throw new Error('Preview service unavailable');const json=await res.json();const image=json&&json.data&&json.data.image&&json.data.image.url;if(!image||!/^https?:\\/\\//i.test(image))throw new Error('Website par share image (og:image) nahi mili');item.img=image;$('#pfp').innerHTML=pfHTML();toast('Homepage image mil gayi — Save portfolio dabayein')}catch(err){toast(err.message||'Homepage image fetch nahi ho saki; image upload karein')}
+}
+
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset;
  if(t.id==='logof')return brandUpload('logo',t.files[0]);
  if(t.id==='herof')return brandUpload('hero',t.files[0]);
@@ -747,6 +755,7 @@ document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
  if(q('[data-txsave]'))return saveTexts();
  if(q('[data-txreset]')){if(!confirm('Sara text default par wapas?'))return;LS.del('siq_texts');txw={};ulog('Site text reset');toast('Reset ho gaya');return reTx()}
  if(q('[data-saveann]')){LS.set('siq_announce',{text:$('#at').value.trim(),on:$('#ao').checked});ulog('Announcement updated');return toast('Announcement saved')}
+ if(x=q('[data-pffetch]'))return fetchPortfolioImage(x.dataset.pffetch);
  if(q('[data-pfadd]')){pfw.push({t:'',k:'',c:'',s:'',d:'',r:'',l:'',img:''});return $('#pfp').innerHTML=pfHTML()}
  if(x=q('[data-pfdel]')){if(!confirm('Delete this project?'))return;pfw.splice(+x.dataset.pfdel,1);return $('#pfp').innerHTML=pfHTML()}
  if(x=q('[data-pfimgdel]')){pfw[+x.dataset.pfimgdel].img='';return $('#pfp').innerHTML=pfHTML()}
