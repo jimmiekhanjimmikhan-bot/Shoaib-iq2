@@ -192,7 +192,7 @@ const LS={
 };
 const FBREADY=new Promise(res=>{
  let done=false;
- const fail=m=>{if(done)return;done=true;document.body.insertAdjacentHTML('afterbegin','<div style="position:fixed;inset:0;z-index:99999;background:#0b0f0e;color:#eef3f0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:16px/1.6 system-ui,sans-serif"><div><h2 style="margin-bottom:10px">Database connect nahi ho paya</h2><p style="opacity:.75;max-width:460px">'+String(m).replace(/</g,'&lt;')+'</p><p style="opacity:.6;margin-top:10px;font-size:14px">Internet check karein aur Firebase Realtime Database ke Rules mein read/write allow karein, phir page reload karein.</p></div></div>');res(false)};
+  const fail=m=>{if(done)return;done=true;clearTimeout(t);const msg=document.getElementById('le');if(msg)msg.textContent='Firebase connection failed: '+String(m)+' — login can still open, but live admin data needs database access.';res(false)};
  const t=setTimeout(()=>fail('Connection timeout.'),15000);
  DB.once('value').then(snap=>{
   if(done)return;done=true;clearTimeout(t);
@@ -773,6 +773,6 @@ document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let x;
 applyLock();syncUnlockAll();
 </script>
 <script>
-FBREADY.then(ok=>{if(!ok)return;const s=document.createElement('script');s.textContent=document.getElementById('app-src').textContent;document.body.appendChild(s)});
+const s=document.createElement('script');s.textContent=document.getElementById('app-src').textContent;document.body.appendChild(s);
 </script>
 </body></html>
